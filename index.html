@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChambaObra Lagos | Respaldado por León Ingeniería y Construcción</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --verified: #0284c7;
+      --ing-bg: #1e3a8a;
+      --ing-border: #f59e0b;
+      --whatsapp: #16a34a;
+      --mail: #374151;
+      --star: #f59e0b;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: #1f2937;
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    .header-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: #fb923c;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-publicar {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-publicar:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-solicitar-verif {
+      background: var(--ing-bg);
+      color: #fff;
+      border: 1px solid var(--ing-border);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+      margin-bottom: 12px;
+    }
+
+    .filtros {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .filtro-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filtro-btn.activa {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filtro-btn.verificado-filtro.activa {
+      background: var(--verified);
+      border-color: var(--verified);
+      color: #fff;
+    }
+
+    .filtro-btn.ing-filtro.activa {
+      background: var(--ing-bg);
+      border-color: var(--ing-border);
+      color: #fff;
+    }
+
+    .feed {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .tarjeta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .tarjeta.destacada-ing {
+      border: 2px solid var(--ing-bg);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.12);
+    }
+
+    .badge-tipo {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #ffedd5;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .badge-tipo.vacante {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge-tipo.proveedor {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .titulo-fila {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .titulo-fila h2 {
+      font-size: 1.08rem;
+    }
+
+    /* Insignias de Verificación */
+    .sello-ing {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #1e3a8a, #172554);
+      color: #fef3c7;
+      border: 1px solid #f59e0b;
+      font-size: 0.73rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 4px 0 6px;
+      width: fit-content;
+    }
+
+    .verificado {
+      background: var(--verified);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .no-verificado {
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid #d1d5db;
+    }
+
+    .estrellas {
+      color: var(--star);
+      font-size: 0.92rem;
+      margin: 4px 0;
+      font-weight: 600;
+    }
+
+    .descripcion {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.42;
+    }
+
+    .ultima-resena {
+      margin-top: 8px;
+      background: #f9fafb;
+      border-left: 3px solid var(--star);
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+
+    .meta {
+      font-size: 0.81rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-wa {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-mail {
+      background: var(--mail);
+      color: #fff;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-calificar {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.58);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.abierto {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .modal h3 {
+      margin-bottom: 10px;
+    }
+
+    .aviso-moderacion {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .plan-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #f9fafb;
+    }
+
+    .plan-card.premium {
+      border: 1.5px solid var(--ing-bg);
+      background: #eff6ff;
+    }
+
+    .plan-card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .plan-card p {
+      font-size: 0.83rem;
+      color: #374151;
+      line-height: 1.35;
+    }
+
+    .campo {
+      margin-bottom: 12px;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .campo input, .campo select, .campo textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .modal-botones {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secundario {
+      background: #e5e7eb;
+      color: #111827;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .selector-estrellas {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
+
+    .estrella-input {
+      font-size: 1.9rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #d1d5db;
+      line-height: 1;
+    }
+
+    .estrella-input.activa {
+      color: var(--star);
+    }
+
+    .lista-resenas {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-resena {
+      background: #f9fafb;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #f3f4f6;
+      font-size: 0.85rem;
+    }
+
+    .item-resena-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>ChambaObra Lagos</h1>
+        <span>Avalado por León Ingeniería y Construcción · Lagos de Moreno</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-solicitar-verif" id="btnAbrirPlanes" type="button">🛡️ Verificar mi perfil</button>
+        <button class="btn-publicar" id="btnAbrirModal" type="button">+ Publicar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="search-box">
+      <input type="text" id="buscador" placeholder="Buscar albañil, electricista, block, vacante o colonia..." />
+    </div>
+
+    <div class="filtros" id="filtros">
+      <button class="filtro-btn activa" data-categoria="todos">Todo</button>
+      <button class="filtro-btn" data-categoria="personal">Maestros y Chalanes</button>
+      <button class="filtro-btn" data-categoria="vacante">Vacantes</button>
+      <button class="filtro-btn" data-categoria="proveedor">Ferreterías</button>
+      <button class="filtro-btn ing-filtro" id="btnSoloIng" type="button">🛡️ Sello León Ingeniería</button>
+      <button class="filtro-btn verificado-filtro" id="btnSoloVerificados" type="button">✓ Verificados</button>
+    </div>
+
+    <section class="feed" id="feed"></section>
+  </main>
+
+  <!-- Modal 1: Nueva publicación -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3>Nueva publicación en ChambaObra Lagos</h3>
+      <div class="aviso-moderacion">
+        Las publicaciones gratuitas inician como <strong>Por verificar</strong>. Puedes solicitar revisión digital o visita técnica de <strong>León Ingeniería y Construcción</strong> para destacar arriba.
+      </div>
+      <form id="formPublicacion">
+        <div class="campo">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" required>
+            <option value="personal">Maestro / Chalán / Oficial</option>
+            <option value="vacante">Vacante / Busco gente</option>
+            <option value="proveedor">Ferretería / Proveedor</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="nombre">Nombre o empresa</label>
+          <input type="text" id="nombre" placeholder="Ej. Don Beto Albañilería" required />
+        </div>
+        <div class="campo">
+          <label for="zona">Zona o colonia en Lagos</label>
+          <input type="text" id="zona" placeholder="Ej. Col. San Felipe / Libramiento" required />
+        </div>
+        <div class="campo">
+          <label for="telefono">WhatsApp (10 dígitos)</label>
+          <input type="tel" id="telefono" placeholder="4741234567" required />
+        </div>
+        <div class="campo">
+          <label for="descripcion">Especialidad, vacante o materiales</label>
+          <textarea id="descripcion" rows="3" placeholder="Describe experiencia, pago semanal o productos..." required></textarea>
+        </div>
+        <div class="modal-botones">
+          <button type="button" class="btn-secundario" id="btnCerrarModal">Cancelar</button>
+          <button type="submit" class="btn-publicar">Publicar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Planes de Verificación León Ingeniería y Construcción -->
+  <div class="modal-backdrop" id="modalPlanesBackdrop">
+    <div class="modal">
+      <h3>Obtén tu Sello de Verificación</h3>
+      <p class="meta" style="margin-bottom: 12px;">Genera más confianza y aparece primero cuando busquen personal o proveedores en Lagos.</p>
+
+      <div class="plan-card">
+        <h4>✓ Verificación Digital ($200 MXN)</h4>
+        <p>Revisión remota por WhatsApp de identificación, referencia de obra y fotos de trabajos concluidos. Otorga insignia <strong>✓ Verificado</strong>.</p>
+      </div>
+
+      <div class="plan-card premium">
+        <h4>🛡️ Supervisión Presencial por Ing. Civil ($650 MXN)</h4>
+        <p>Un ingeniero de <strong>León Ingeniería y Construcción</strong> acude en horario diurno a verificar calidad en obra concluida, taller o negocio establecido. Otorga sello oficial y máxima prioridad.</p>
+      </div>
+
+      <div class="aviso-moderacion">
+        <strong>Protocolo de seguridad:</strong> Todas las visitas requieren ubicación exacta previa, evidencia documental y se realizan exclusivamente entre 9:00 a. m. y 4:00 p. m.
+      </div>
+
+      <div class="modal-botones">
+        <button type="button" class="btn-secundario" id="btnCerrarPlanes">Cerrar</button>
+        <button type="button" class="btn-wa" id="btnPedirVerifWA">Solicitar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Calificar y enviar reporte -->
+  <div class="modal-backdrop" id="modalResenaBackdrop">
+    <div class="modal">
+      <h3 id="tituloModalResena">Calificar</h3>
+      <p class="meta" id="subtituloModalResena" style="margin-bottom: 10px;"></p>
+
+      <div class="aviso-moderacion">
+        Para evitar críticas falsas, indica qué trabajo se concluyó y envía tu reporte a revisión por <strong>WhatsApp</strong> o <strong>Correo</strong>.
+      </div>
+
+      <form id="formResena">
+        <div class="campo">
+          <label>Tu calificación</label>
+          <div class="selector-estrellas" id="selectorEstrellas">
+            <button type="button" class="estrella-input activa" data-valor="1">★</button>
+            <button type="button" class="estrella-input activa" data-valor="2">★</button>
+            <button type="button" class="estrella-input activa" data-valor="3">★</button>
+            <button type="button" class="estrella-input activa" data-valor="4">★</button>
+            <button type="button" class="estrella-input activa" data-valor="5">★</button>
+            <span class="meta" id="textoEstrellas" style="margin-left: 6px;">5 - Excelente</span>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="autorResena">Tu nombre o empresa</label>
+          <input type="text" id="autorResena" placeholder="Ej. Arq. Carlos / Obra Centro" required />
+        </div>
+        <div class="campo">
+          <label for="trabajoConcluido">Trabajo concluido o referencia</label>
+          <input type="text" id="trabajoConcluido" placeholder="Ej. Muro y losa concluida en Col. San Felipe" required />
+        </div>
+        <div class="campo">
+          <label for="comentarioResena">Tu reseña</label>
+          <textarea id="comentarioResena" rows="2" placeholder="Describe cumplimiento, calidad o puntualidad de pago." required></textarea>
+        </div>
+        <div class="modal-botones">
+          <button type="button" class="btn-secundario" id="btnCerrarResena">Cerrar</button>
+          <button type="button" class="btn-mail" id="btnEnviarCorreo">Enviar a Correo</button>
+          <button type="button" class="btn-wa" id="btnEnviarWhatsAppAdmin">Enviar a WhatsApp</button>
+          <button type="submit" class="btn-publicar">Guardar aquí</button>
+        </div>
+      </form>
+
+      <div class="lista-resenas" id="listaResenasModal"></div>
+    </div>
+  </div>
+
+  <script>
+    // Sustituye por el WhatsApp y correo oficiales de León Ingeniería y Construcción / ChambaObra Lagos
+    const TELEFONO_ADMIN_WA = "5214740000000";
+    const CORREO_ADMIN = "contacto@chambaobralagos.com";
+
+    // nivelVerificacion: "none" | "digital" | "ingenieria"
+    const datosIniciales = [
+      {
+        id: 1,
+        tipo: "personal",
+        nombre: "Gerardo Mendoza",
+        nivelVerificacion: "ingenieria",
+        zona: "Col. Las Palmas, Lagos",
+        descripcion: "Oficial albañil con 12 años de experiencia en muros, castillos, firmes y acabados. Calidad de plomo y nivel validada en campo.",
+        telefono: "524741000001",
+        listaResenas: [
+          {
+            autor: "Ing. Raúl M.",
+            trabajo: "Desplante de muros y aplanados concluidos",
+            estrellas: 5,
+            comentario: "Excelente ejecución en desplante y acabados, cumple especificaciones."
+          }
+        ]
+      },
+      {
+        id: 2,
+        tipo: "proveedor",
+        nombre: "Materiales y Ferretería El Puente",
+        nivelVerificacion: "ingenieria",
+        zona: "Salidas a León / Lagos",
+        descripcion: "Venta de cemento, varilla, block, arena y grava. Bodega física verificada y entregas puntuales en Lagos de Moreno.",
+        telefono: "524741000003",
+        listaResenas: [
+          {
+            autor: "Arq. Fernanda",
+            trabajo: "Entrega de cemento y arena en obra",
+            estrellas: 5,
+            comentario: "Entregaron el viaje de arena y cemento el mismo día."
+          }
+        ]
+      },
+      {
+        id: 3,
+        tipo: "vacante",
+        nombre: "Constructora del Bajío Sur",
+        nivelVerificacion: "digital",
+        zona: "Zona Norte / Carretera a León",
+        descripcion: "Se solicitan 2 oficiales albañiles y 3 chalanes para obra habitacional. Pago semanal puntual.",
+        telefono: "524741000002",
+        listaResenas: [
+          {
+            autor: "Mtro. José Luis",
+            trabajo: "Cuadrilla de albañilería en etapa 1",
+            estrellas: 5,
+            comentario: "Sí pagan los sábados a mediodía sin fallar."
+          }
+        ]
+      },
+      {
+        id: 4,
+        tipo: "personal",
+        nombre: "Kevin Ramírez",
+        nivelVerificacion: "none",
+        zona: "Centro, Lagos de Moreno",
+        descripcion: "Chalán disponible de lunes a sábado. Rápido para acarreo, mezclas y apoyo en instalación eléctrica o herrería.",
+        telefono: "524741000004",
+        listaResenas: []
+      }
+    ];
+
+    let publicaciones = [...datosIniciales];
+    let categoriaActiva = "todos";
+    let filtroVerif = "todos"; // "todos" | "verificados" | "ingenieria"
+    let textoBusqueda = "";
+    let publicacionSeleccionadaId = null;
+    let calificacionSeleccionada = 5;
+
+    const descripcionesEstrellas = {
+      1: "1 - Malo",
+      2: "2 - Regular",
+      3: "3 - Bueno",
+      4: "4 - Muy bueno",
+      5: "5 - Excelente"
+    };
+
+    const feedEl = document.getElementById("feed");
+    const buscadorEl = document.getElementById("buscador");
+    const filtrosEl = document.getElementById("filtros");
+    const btnSoloVerificados = document.getElementById("btnSoloVerificados");
+    const btnSoloIng = document.getElementById("btnSoloIng");
+
+    function calcularPromedio(listaResenas) {
+      if (!listaResenas || listaResenas.length === 0) return 0;
+      const suma = listaResenas.reduce((acc, r) => acc + r.estrellas, 0);
+      return suma / listaResenas.length;
+    }
+
+    function etiquetaTipo(tipo) {
+      if (tipo === "vacante") return { texto: "Vacante", clase: "vacante" };
+      if (tipo === "proveedor") return { texto: "Proveedor", clase: "proveedor" };
+      return { texto: "Oficio / Chamba", clase: "" };
+    }
+
+    function renderizarEstrellas(valor) {
+      if (valor === 0) return "☆☆☆☆☆ (Sin calificar)";
+      const llenas = Math.round(valor);
+      return "★".repeat(llenas) + "☆".repeat(5 - llenas) + ` (${valor.toFixed(1)})`;
+    }
+
+    function renderizarInsignia(nivel) {
+      if (nivel === "ingenieria") {
+        return `<div class="sello-ing">🛡️ Verificado por León Ingeniería y Construcción</div>`;
+      }
+      if (nivel === "digital") {
+        return `<span class="verificado">✓ Verificado</span>`;
+      }
+      return `<span class="no-verificado">Por verificar</span>`;
+    }
+
+    function renderFeed() {
+      // Ordenar para dar prioridad visual a los verificados por ingeniería
+      const ordenados = [...publicaciones].sort((a, b) => {
+        const peso = { ingenieria: 3, digital: 2, none: 1 };
+        return (peso[b.nivelVerificacion] || 1) - (peso[a.nivelVerificacion] || 1);
+      });
+
+      const filtrados = ordenados.filter(item => {
+        const coincideCategoria = categoriaActiva === "todos" || item.tipo === categoriaActiva;
+        let coincideVerif = true;
+        if (filtroVerif === "ingenieria") {
+          coincideVerif = item.nivelVerificacion === "ingenieria";
+        } else if (filtroVerif === "verificados") {
+          coincideVerif = item.nivelVerificacion === "ingenieria" || item.nivelVerificacion === "digital";
+        }
+        const texto = `${item.nombre} ${item.zona} ${item.descripcion}`.toLowerCase();
+        const coincideTexto = texto.includes(textoBusqueda.toLowerCase());
+        return coincideCategoria && coincideVerif && coincideTexto;
+      });
+
+      if (filtrados.length === 0) {
+        feedEl.innerHTML = `<p style="grid-column: 1 / -1; color: #6b7280;">No se encontraron resultados con ese filtro.</p>`;
+        return;
+      }
+
+      feedEl.innerHTML = filtrados.map(item => {
+        const etiqueta = etiquetaTipo(item.tipo);
+        const promedio = calcularPromedio(item.listaResenas);
+        const totalResenas = item.listaResenas.length;
+        const ultima = totalResenas > 0 ? item.listaResenas[0] : null;
+        const mensajeWA = encodeURIComponent(`Hola ${item.nombre}, vi tu perfil en ChambaObra Lagos.`);
+        const esPremium = item.nivelVerificacion === "ingenieria";
+
+        return `
+          <article class="tarjeta ${esPremium ? "destacada-ing" : ""}">
+            <div>
+              <span class="badge-tipo ${etiqueta.clase}">${etiqueta.texto}</span>
+              <div class="titulo-fila">
+                <h2>${item.nombre}</h2>
+                ${item.nivelVerificacion !== "ingenieria" ? renderizarInsignia(item.nivelVerificacion) : ""}
+              </div>
+              ${item.nivelVerificacion === "ingenieria" ? renderizarInsignia("ingenieria") : ""}
+              <div class="estrellas">
+                ${renderizarEstrellas(promedio)} · <span class="meta">${totalResenas} ${totalResenas === 1 ? "reseña" : "reseñas"}</span>
+              </div>
+              <p class="descripcion">${item.descripcion}</p>
+              ${ultima ? `
+                <div class="ultima-resena">
+                  "${ultima.comentario}" — <strong>${ultima.autor}</strong>
+                  <div class="meta">Trabajo: ${ultima.trabajo}</div>
+                </div>
+              ` : ""}
+            </div>
+            <div>
+              <p class="meta">📍 ${item.zona}</p>
+              <div class="acciones">
+                <a class="btn-wa" href="https://wa.me/${item.telefono}?text=${mensajeWA}" target="_blank" rel="noopener">
+                  WhatsApp
+                </a>
+                <button type="button" class="btn-calificar" data-id="${item.id}">
+                  ★ Calificar
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function actualizarSelectorEstrellas(valor) {
+      calificacionSeleccionada = valor;
+      document.querySelectorAll(".estrella-input").forEach(btn => {
+        const valBtn = Number(btn.dataset.valor);
+        btn.classList.toggle("activa", valBtn <= valor);
+      });
+      document.getElementById("textoEstrellas").textContent = descripcionesEstrellas[valor];
+    }
+
+    function abrirModalResenas(id) {
+      const item = publicaciones.find(p => p.id === id);
+      if (!item) return;
+
+      publicacionSeleccionadaId = id;
+      document.getElementById("tituloModalResena").textContent = `Reseñas de ${item.nombre}`;
+      document.getElementById("subtituloModalResena").textContent = `📍 ${item.zona}`;
+      actualizarSelectorEstrellas(5);
+      renderizarListaResenasModal(item);
+      document.getElementById("modalResenaBackdrop").classList.add("abierto");
+    }
+
+    function renderizarListaResenasModal(item) {
+      const contenedor = document.getElementById("listaResenasModal");
+      if (!item.listaResenas || item.listaResenas.length === 0) {
+        contenedor.innerHTML = `<p class="meta">Aún no hay reseñas. ¡Sé el primero en calificar!</p>`;
+        return;
+      }
+
+      contenedor.innerHTML = `
+        <strong style="font-size: 0.9rem;">Opiniones registradas (${item.listaResenas.length})</strong>
+        ${item.listaResenas.map(r => `
+          <div class="item-resena">
+            <div class="item-resena-header">
+              <span>${r.autor}</span>
+              <span style="color: var(--star);">${"★".repeat(r.estrellas)}${"☆".repeat(5 - r.estrellas)}</span>
+            </div>
+            <p>${r.comentario}</p>
+            <div class="meta" style="margin-top: 4px;">Trabajo concluido: ${r.trabajo}</div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function obtenerDatosFormularioResena() {
+      const item = publicaciones.find(p => p.id === publicacionSeleccionadaId);
+      const autor = document.getElementById("autorResena").value.trim() || "Sin nombre";
+      const trabajo = document.getElementById("trabajoConcluido").value.trim() || "No especificado";
+      const comentario = document.getElementById("comentarioResena").value.trim() || "Sin comentario";
+
+      const resumenTexto =
+        `REVISIÓN CHAMBAOBRA LAGOS\n` +
+        `Perfil evaluado: ${item ? item.nombre : ""}\n` +
+        `Calificación: ${calificacionSeleccionada} estrellas\n` +
+        `Quien califica: ${autor}\n` +
+        `Trabajo concluido: ${trabajo}\n` +
+        `Comentario: ${comentario}`;
+
+      return { item, autor, trabajo, comentario, resumenTexto };
+    }
+
+    filtrosEl.addEventListener("click", (e) => {
+      const btnCat = e.target.closest(".filtro-btn[data-categoria]");
+      if (btnCat) {
+        document.querySelectorAll(".filtro-btn[data-categoria]").forEach(btn => btn.classList.remove("activa"));
+        btnCat.classList.add("activa");
+        categoriaActiva = btnCat.dataset.categoria;
+        renderFeed();
+      }
+    });
+
+    btnSoloIng.addEventListener("click", () => {
+      filtroVerif = filtroVerif === "ingenieria" ? "todos" : "ingenieria";
+      btnSoloIng.classList.toggle("activa", filtroVerif === "ingenieria");
+      btnSoloVerificados.classList.remove("activa");
+      renderFeed();
+    });
+
+    btnSoloVerificados.addEventListener("click", () => {
+      filtroVerif = filtroVerif === "verificados" ? "todos" : "verificados";
+      btnSoloVerificados.classList.toggle("activa", filtroVerif === "verificados");
+      btnSoloIng.classList.remove("activa");
+      renderFeed();
+    });
+
+    buscadorEl.addEventListener("input", (e) => {
+      textoBusqueda = e.target.value;
+      renderFeed();
+    });
+
+    feedEl.addEventListener("click", (e) => {
+      const btnCalificar = e.target.closest(".btn-calificar");
+      if (btnCalificar) {
+        abrirModalResenas(Number(btnCalificar.dataset.id));
+      }
+    });
+
+    document.getElementById("selectorEstrellas").addEventListener("click", (e) => {
+      if (e.target.classList.contains("estrella-input")) {
+        actualizarSelectorEstrellas(Number(e.target.dataset.valor));
+      }
+    });
+
+    document.getElementById("btnEnviarWhatsAppAdmin").addEventListener("click", () => {
+      const { resumenTexto } = obtenerDatosFormularioResena();
+      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(resumenTexto)}`, "_blank", "noopener");
+    });
+
+    document.getElementById("btnEnviarCorreo").addEventListener("click", () => {
+      const { item, resumenTexto } = obtenerDatosFormularioResena();
+      const asunto = encodeURIComponent(`Revisión de reseña: ${item ? item.nombre : "ChambaObra Lagos"}`);
+      window.location.href = `mailto:${CORREO_ADMIN}?subject=${asunto}&body=${encodeURIComponent(resumenTexto)}`;
+    });
+
+    document.getElementById("formResena").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { item, autor, trabajo, comentario } = obtenerDatosFormularioResena();
+      if (!item) return;
+
+      item.listaResenas.unshift({ autor, trabajo, estrellas: calificacionSeleccionada, comentario });
+      renderFeed();
+      renderizarListaResenasModal(item);
+      e.target.reset();
+      actualizarSelectorEstrellas(5);
+    });
+
+    // Modales apertura/cierre
+    const modales = {
+      pub: document.getElementById("modalBackdrop"),
+      planes: document.getElementById("modalPlanesBackdrop"),
+      resena: document.getElementById("modalResenaBackdrop")
+    };
+
+    document.getElementById("btnAbrirModal").addEventListener("click", () => modales.pub.classList.add("abierto"));
+    document.getElementById("btnCerrarModal").addEventListener("click", () => modales.pub.classList.remove("abierto"));
+
+    document.getElementById("btnAbrirPlanes").addEventListener("click", () => modales.planes.classList.add("abierto"));
+    document.getElementById("btnCerrarPlanes").addEventListener("click", () => modales.planes.classList.remove("abierto"));
+
+    document.getElementById("btnPedirVerifWA").addEventListener("click", () => {
+      const msg = "Hola León Ingeniería y Construcción, quiero solicitar la verificación de mi perfil/negocio en ChambaObra Lagos.";
+      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    document.getElementById("btnCerrarResena").addEventListener("click", () => modales.resena.classList.remove("abierto"));
+
+    Object.values(modales).forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("abierto");
+      });
+    });
+
+    document.getElementById("formPublicacion").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const telLimpio = document.getElementById("telefono").value.replace(/\D/g, "");
+      const telConLada = telLimpio.startsWith("52") ? telLimpio : `52${telLimpio}`;
+
+      publicaciones.unshift({
+        id: Date.now(),
+        tipo: document.getElementById("tipo").value,
+        nombre: document.getElementById("nombre").value.trim(),
+        nivelVerificacion: "none",
+        zona: document.getElementById("zona").value.trim(),
+        descripcion: document.getElementById("descripcion").value.trim(),
+        telefono: telConLada,
+        listaResenas: []
+      });
+
+      renderFeed();
+      e.target.reset();
+      modales.pub.classList.remove("abierto");
+    });
+
+    renderFeed();
+  </script>
+</body>
+</html>
