@@ -86,6 +86,11 @@
       background: var(--primary-dark);
     }
 
+    .btn-publicar:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .btn-solicitar-verif {
       background: var(--ing-bg);
       color: #fff;
@@ -101,6 +106,23 @@
       max-width: 940px;
       margin: 18px auto 0;
       padding: 0 14px;
+    }
+
+    .estado-nube {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .punto-estado {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
     }
 
     .search-box input {
@@ -209,7 +231,6 @@
       font-size: 1.08rem;
     }
 
-    /* Insignias de Verificación */
     .sello-ing {
       display: inline-flex;
       align-items: center;
@@ -315,7 +336,6 @@
       cursor: pointer;
     }
 
-    /* Modales */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -479,6 +499,11 @@
   </header>
 
   <main class="container">
+    <div class="estado-nube" id="estadoNube">
+      <span class="punto-estado" id="puntoEstado" style="background: #f59e0b;"></span>
+      <span id="textoEstado">Conectando con la nube de ChambaObra Lagos...</span>
+    </div>
+
     <div class="search-box">
       <input type="text" id="buscador" placeholder="Buscar albañil, electricista, block, vacante o colonia..." />
     </div>
@@ -500,7 +525,7 @@
     <div class="modal">
       <h3>Nueva publicación en ChambaObra Lagos</h3>
       <div class="aviso-moderacion">
-        Las publicaciones gratuitas inician como <strong>Por verificar</strong>. Puedes solicitar revisión digital o visita técnica de <strong>León Ingeniería y Construcción</strong> para destacar arriba.
+        Tu publicación se guardará en línea como <strong>Por verificar</strong>. Solicita revisión digital o visita técnica de <strong>León Ingeniería y Construcción</strong> para destacar arriba.
       </div>
       <form id="formPublicacion">
         <div class="campo">
@@ -529,7 +554,7 @@
         </div>
         <div class="modal-botones">
           <button type="button" class="btn-secundario" id="btnCerrarModal">Cancelar</button>
-          <button type="submit" class="btn-publicar">Publicar</button>
+          <button type="submit" class="btn-publicar" id="btnGuardarPub">Publicar</button>
         </div>
       </form>
     </div>
@@ -543,7 +568,7 @@
 
       <div class="plan-card">
         <h4>✓ Verificación Digital ($200 MXN)</h4>
-        <p>Revisión remota por WhatsApp de identificación, referencia de obra y fotos de trabajos concluidos. Otorga insignia <strong>✓ Verificado</strong>.</p>
+        <p>Revisión remota por WhatsApp de fotos de trabajos concluidos, herramienta o fachada del local y una referencia local. Otorga insignia <strong>✓ Verificado</strong>.</p>
       </div>
 
       <div class="plan-card premium">
@@ -552,7 +577,7 @@
       </div>
 
       <div class="aviso-moderacion">
-        <strong>Protocolo de seguridad:</strong> Todas las visitas requieren ubicación exacta previa, evidencia documental y se realizan exclusivamente entre 9:00 a. m. y 4:00 p. m.
+        <strong>Protocolo de seguridad:</strong> Todas las visitas requieren ubicación exacta previa, evidencia del trabajo o negocio y se realizan exclusivamente entre 9:00 a. m. y 4:00 p. m.
       </div>
 
       <div class="modal-botones">
@@ -569,7 +594,7 @@
       <p class="meta" id="subtituloModalResena" style="margin-bottom: 10px;"></p>
 
       <div class="aviso-moderacion">
-        Para evitar críticas falsas, indica qué trabajo se concluyó y envía tu reporte a revisión por <strong>WhatsApp</strong> o <strong>Correo</strong>.
+        Indica qué trabajo se concluyó. Puedes publicar tu reseña directamente o enviarla a revisión por <strong>WhatsApp</strong> o <strong>Correo</strong>.
       </div>
 
       <form id="formResena">
@@ -600,7 +625,7 @@
           <button type="button" class="btn-secundario" id="btnCerrarResena">Cerrar</button>
           <button type="button" class="btn-mail" id="btnEnviarCorreo">Enviar a Correo</button>
           <button type="button" class="btn-wa" id="btnEnviarWhatsAppAdmin">Enviar a WhatsApp</button>
-          <button type="submit" class="btn-publicar">Guardar aquí</button>
+          <button type="submit" class="btn-publicar" id="btnGuardarResena">Guardar reseña</button>
         </div>
       </form>
 
@@ -608,17 +633,47 @@
     </div>
   </div>
 
-  <script>
-    // Sustituye por el WhatsApp y correo oficiales de León Ingeniería y Construcción / ChambaObra Lagos
+  <!-- Firebase SDK (Módulos web directos sin npm) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      updateDoc,
+      arrayUnion,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    // Configuración de tu proyecto chambaobra-lagos
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgY1PT3x59dBex3EPjG5MD9fSRbkwIaNE",
+      authDomain: "chambaobra-lagos.firebaseapp.com",
+      projectId: "chambaobra-lagos",
+      storageBucket: "chambaobra-lagos.firebasestorage.app",
+      messagingSenderId: "291690022067",
+      appId: "1:291690022067:web:dd281d426b3c6e11b21cc6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const publicacionesRef = collection(db, "publicaciones");
+
+    // Sustituye por el WhatsApp y correo oficiales de León Ingeniería y Construcción
     const TELEFONO_ADMIN_WA = "5214740000000";
     const CORREO_ADMIN = "contacto@chambaobralagos.com";
 
-    // nivelVerificacion: "none" | "digital" | "ingenieria"
-    const datosIniciales = [
+    // Ejemplos visibles mientras la base de datos aún no tiene registros propios
+    const datosEjemplo = [
       {
-        id: 1,
+        id: "ejemplo-1",
+        esEjemplo: true,
         tipo: "personal",
-        nombre: "Gerardo Mendoza",
+        nombre: "Gerardo Mendoza (Ejemplo)",
         nivelVerificacion: "ingenieria",
         zona: "Col. Las Palmas, Lagos",
         descripcion: "Oficial albañil con 12 años de experiencia en muros, castillos, firmes y acabados. Calidad de plomo y nivel validada en campo.",
@@ -633,9 +688,10 @@
         ]
       },
       {
-        id: 2,
+        id: "ejemplo-2",
+        esEjemplo: true,
         tipo: "proveedor",
-        nombre: "Materiales y Ferretería El Puente",
+        nombre: "Materiales y Ferretería El Puente (Ejemplo)",
         nivelVerificacion: "ingenieria",
         zona: "Salidas a León / Lagos",
         descripcion: "Venta de cemento, varilla, block, arena y grava. Bodega física verificada y entregas puntuales en Lagos de Moreno.",
@@ -648,39 +704,12 @@
             comentario: "Entregaron el viaje de arena y cemento el mismo día."
           }
         ]
-      },
-      {
-        id: 3,
-        tipo: "vacante",
-        nombre: "Constructora del Bajío Sur",
-        nivelVerificacion: "digital",
-        zona: "Zona Norte / Carretera a León",
-        descripcion: "Se solicitan 2 oficiales albañiles y 3 chalanes para obra habitacional. Pago semanal puntual.",
-        telefono: "524741000002",
-        listaResenas: [
-          {
-            autor: "Mtro. José Luis",
-            trabajo: "Cuadrilla de albañilería en etapa 1",
-            estrellas: 5,
-            comentario: "Sí pagan los sábados a mediodía sin fallar."
-          }
-        ]
-      },
-      {
-        id: 4,
-        tipo: "personal",
-        nombre: "Kevin Ramírez",
-        nivelVerificacion: "none",
-        zona: "Centro, Lagos de Moreno",
-        descripcion: "Chalán disponible de lunes a sábado. Rápido para acarreo, mezclas y apoyo en instalación eléctrica o herrería.",
-        telefono: "524741000004",
-        listaResenas: []
       }
     ];
 
-    let publicaciones = [...datosIniciales];
+    let publicaciones = [...datosEjemplo];
     let categoriaActiva = "todos";
-    let filtroVerif = "todos"; // "todos" | "verificados" | "ingenieria"
+    let filtroVerif = "todos";
     let textoBusqueda = "";
     let publicacionSeleccionadaId = null;
     let calificacionSeleccionada = 5;
@@ -698,6 +727,41 @@
     const filtrosEl = document.getElementById("filtros");
     const btnSoloVerificados = document.getElementById("btnSoloVerificados");
     const btnSoloIng = document.getElementById("btnSoloIng");
+    const puntoEstado = document.getElementById("puntoEstado");
+    const textoEstado = document.getElementById("textoEstado");
+
+    // Escucha en tiempo real de Firestore
+    const consultaPubs = query(publicacionesRef, orderBy("creadoEn", "desc"));
+    onSnapshot(
+      consultaPubs,
+      (snapshot) => {
+        puntoEstado.style.background = "#16a34a";
+        if (snapshot.empty) {
+          textoEstado.textContent = "Conectado · Mostrando ejemplos (agrega tu primera publicación real)";
+          publicaciones = [...datosEjemplo];
+        } else {
+          textoEstado.textContent = `Conectado en vivo · ${snapshot.size} ${snapshot.size === 1 ? "publicación registrada" : "publicaciones registradas"}`;
+          publicaciones = snapshot.docs.map(docSnap => ({
+            id: docSnap.id,
+            esEjemplo: false,
+            ...docSnap.data(),
+            listaResenas: docSnap.data().listaResenas || []
+          }));
+        }
+        renderFeed();
+
+        // Si el modal de reseñas está abierto, actualizar su lista en vivo
+        if (publicacionSeleccionadaId) {
+          const actual = publicaciones.find(p => p.id === publicacionSeleccionadaId);
+          if (actual) renderizarListaResenasModal(actual);
+        }
+      },
+      (error) => {
+        console.error("Error conectando a Firestore:", error);
+        puntoEstado.style.background = "#dc2626";
+        textoEstado.textContent = "Aviso: Activa Firestore Database en modo de prueba en tu consola de Firebase.";
+      }
+    );
 
     function calcularPromedio(listaResenas) {
       if (!listaResenas || listaResenas.length === 0) return 0;
@@ -728,7 +792,6 @@
     }
 
     function renderFeed() {
-      // Ordenar para dar prioridad visual a los verificados por ingeniería
       const ordenados = [...publicaciones].sort((a, b) => {
         const peso = { ingenieria: 3, digital: 2, none: 1 };
         return (peso[b.nivelVerificacion] || 1) - (peso[a.nivelVerificacion] || 1);
@@ -756,7 +819,7 @@
         const etiqueta = etiquetaTipo(item.tipo);
         const promedio = calcularPromedio(item.listaResenas);
         const totalResenas = item.listaResenas.length;
-        const ultima = totalResenas > 0 ? item.listaResenas[0] : null;
+        const ultima = totalResenas > 0 ? item.listaResenas[item.listaResenas.length - 1] : null;
         const mensajeWA = encodeURIComponent(`Hola ${item.nombre}, vi tu perfil en ChambaObra Lagos.`);
         const esPremium = item.nivelVerificacion === "ingenieria";
 
@@ -806,10 +869,10 @@
     }
 
     function abrirModalResenas(id) {
-      const item = publicaciones.find(p => p.id === id);
+      const item = publicaciones.find(p => String(p.id) === String(id));
       if (!item) return;
 
-      publicacionSeleccionadaId = id;
+      publicacionSeleccionadaId = item.id;
       document.getElementById("tituloModalResena").textContent = `Reseñas de ${item.nombre}`;
       document.getElementById("subtituloModalResena").textContent = `📍 ${item.zona}`;
       actualizarSelectorEstrellas(5);
@@ -824,9 +887,10 @@
         return;
       }
 
+      const invertidas = [...item.listaResenas].reverse();
       contenedor.innerHTML = `
-        <strong style="font-size: 0.9rem;">Opiniones registradas (${item.listaResenas.length})</strong>
-        ${item.listaResenas.map(r => `
+        <strong style="font-size: 0.9rem;">Opiniones registradas (${invertidas.length})</strong>
+        ${invertidas.map(r => `
           <div class="item-resena">
             <div class="item-resena-header">
               <span>${r.autor}</span>
@@ -840,7 +904,7 @@
     }
 
     function obtenerDatosFormularioResena() {
-      const item = publicaciones.find(p => p.id === publicacionSeleccionadaId);
+      const item = publicaciones.find(p => String(p.id) === String(publicacionSeleccionadaId));
       const autor = document.getElementById("autorResena").value.trim() || "Sin nombre";
       const trabajo = document.getElementById("trabajoConcluido").value.trim() || "No especificado";
       const comentario = document.getElementById("comentarioResena").value.trim() || "Sin comentario";
@@ -888,7 +952,7 @@
     feedEl.addEventListener("click", (e) => {
       const btnCalificar = e.target.closest(".btn-calificar");
       if (btnCalificar) {
-        abrirModalResenas(Number(btnCalificar.dataset.id));
+        abrirModalResenas(btnCalificar.dataset.id);
       }
     });
 
@@ -909,16 +973,40 @@
       window.location.href = `mailto:${CORREO_ADMIN}?subject=${asunto}&body=${encodeURIComponent(resumenTexto)}`;
     });
 
-    document.getElementById("formResena").addEventListener("submit", (e) => {
+    // Guardar reseña en Firebase Firestore
+    document.getElementById("formResena").addEventListener("submit", async (e) => {
       e.preventDefault();
       const { item, autor, trabajo, comentario } = obtenerDatosFormularioResena();
       if (!item) return;
 
-      item.listaResenas.unshift({ autor, trabajo, estrellas: calificacionSeleccionada, comentario });
-      renderFeed();
-      renderizarListaResenasModal(item);
-      e.target.reset();
-      actualizarSelectorEstrellas(5);
+      if (item.esEjemplo) {
+        alert("Esta es una tarjeta de ejemplo. Crea primero una publicación real con '+ Publicar' para guardar reseñas en la nube.");
+        return;
+      }
+
+      const btnSubmit = document.getElementById("btnGuardarResena");
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Guardando...";
+
+      try {
+        const docRef = doc(db, "publicaciones", item.id);
+        await updateDoc(docRef, {
+          listaResenas: arrayUnion({
+            autor,
+            trabajo,
+            estrellas: calificacionSeleccionada,
+            comentario
+          })
+        });
+        e.target.reset();
+        actualizarSelectorEstrellas(5);
+      } catch (err) {
+        console.error("Error guardando reseña:", err);
+        alert("No se pudo guardar la reseña. Revisa que Firestore esté activo en modo de prueba.");
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Guardar reseña";
+      }
     });
 
     // Modales apertura/cierre
@@ -939,33 +1027,51 @@
       window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
-    document.getElementById("btnCerrarResena").addEventListener("click", () => modales.resena.classList.remove("abierto"));
+    document.getElementById("btnCerrarResena").addEventListener("click", () => {
+      publicacionSeleccionadaId = null;
+      modales.resena.classList.remove("abierto");
+    });
 
     Object.values(modales).forEach(backdrop => {
       backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.remove("abierto");
+        if (e.target === backdrop) {
+          publicacionSeleccionadaId = null;
+          backdrop.classList.remove("abierto");
+        }
       });
     });
 
-    document.getElementById("formPublicacion").addEventListener("submit", (e) => {
+    // Guardar nueva publicación en Firebase Firestore
+    document.getElementById("formPublicacion").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btnGuardar = document.getElementById("btnGuardarPub");
+      btnGuardar.disabled = true;
+      btnGuardar.textContent = "Publicando...";
+
       const telLimpio = document.getElementById("telefono").value.replace(/\D/g, "");
       const telConLada = telLimpio.startsWith("52") ? telLimpio : `52${telLimpio}`;
 
-      publicaciones.unshift({
-        id: Date.now(),
-        tipo: document.getElementById("tipo").value,
-        nombre: document.getElementById("nombre").value.trim(),
-        nivelVerificacion: "none",
-        zona: document.getElementById("zona").value.trim(),
-        descripcion: document.getElementById("descripcion").value.trim(),
-        telefono: telConLada,
-        listaResenas: []
-      });
+      try {
+        await addDoc(publicacionesRef, {
+          tipo: document.getElementById("tipo").value,
+          nombre: document.getElementById("nombre").value.trim(),
+          nivelVerificacion: "none",
+          zona: document.getElementById("zona").value.trim(),
+          descripcion: document.getElementById("descripcion").value.trim(),
+          telefono: telConLada,
+          listaResenas: [],
+          creadoEn: serverTimestamp()
+        });
 
-      renderFeed();
-      e.target.reset();
-      modales.pub.classList.remove("abierto");
+        e.target.reset();
+        modales.pub.classList.remove("abierto");
+      } catch (err) {
+        console.error("Error guardando publicación:", err);
+        alert("No se pudo guardar en Firebase. Verifica que creaste Firestore Database en modo de prueba.");
+      } finally {
+        btnGuardar.disabled = false;
+        btnGuardar.textContent = "Publicar";
+      }
     });
 
     renderFeed();
