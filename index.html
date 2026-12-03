@@ -207,10 +207,11 @@
     }
 
     .promos-box {
-      background: #fff;
-      border: 1.5px solid #fdba74;
-      border-radius: 12px;
-      padding: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.12);
     }
 
     .promos-header {
@@ -219,44 +220,108 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .promos-titulo-grupo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .promos-header h3 {
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: var(--navy);
     }
 
-    .link-anunciar-promo {
-      background: none;
-      border: none;
-      color: var(--primary-dark);
-      font-size: 0.8rem;
+    .badge-semana-vivo {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.7rem;
       font-weight: 700;
-      text-decoration: underline;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .link-anunciar-promo {
+      background: #fff;
+      border: 1px solid #fdba74;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
       cursor: pointer;
+    }
+
+    .link-anunciar-promo:hover {
+      background: #ffedd5;
     }
 
     .promos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 12px;
     }
 
     .promo-card {
-      background: #fff7ed;
+      background: #fff;
       border: 1px solid #fed7aa;
-      border-radius: 9px;
-      padding: 10px 12px;
+      border-radius: 11px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(20, 40, 75, 0.1);
+    }
+
+    .promo-foto-wrap {
+      width: 100%;
+      height: 86px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .promo-foto {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .promo-foto-fallback {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .promo-foto-fallback span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .promo-tag {
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       color: var(--primary-dark);
       display: block;
@@ -264,21 +329,28 @@
     }
 
     .promo-card strong {
-      font-size: 0.9rem;
-      color: #111827;
+      font-size: 0.92rem;
+      color: var(--navy);
       display: block;
+      margin-bottom: 2px;
     }
 
     .promo-detalle {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: #374151;
       line-height: 1.32;
     }
 
-    .promo-precio {
-      font-size: 0.88rem;
+    .promo-precio-pill {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.84rem;
       font-weight: 800;
-      color: var(--navy);
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 6px;
     }
 
     .btn-promo-wa {
@@ -287,10 +359,14 @@
       text-decoration: none;
       background: var(--whatsapp);
       color: #fff;
-      padding: 6px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 7px;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+
+    .btn-promo-wa:hover {
+      filter: brightness(0.95);
     }
 
     .barra-actividad {
@@ -817,11 +893,15 @@
     </div>
   </section>
 
+  <!-- Vitrina de 4 espacios: Material / Precio de la Semana con foto o logo -->
   <section class="seccion-promos">
     <div class="promos-box">
       <div class="promos-header">
-        <h3>🏷️ Material o precio especial de la semana en Lagos</h3>
-        <button type="button" class="link-anunciar-promo" id="btnInfoPromoFerre">¿Quieres destacar el material de la semana de tu ferretería?</button>
+        <div class="promos-titulo-grupo">
+          <h3>🔥 Material o precio especial de la semana en Lagos</h3>
+          <span class="badge-semana-vivo">4 lugares · Lista de espera</span>
+        </div>
+        <button type="button" class="link-anunciar-promo" id="btnInfoPromoFerre">¿Quieres lugar o entrar a espera?</button>
       </div>
       <div class="promos-grid" id="promosGrid"></div>
     </div>
@@ -949,7 +1029,7 @@
       </div>
 
       <p style="font-size: 0.84rem; color: #374151; line-height: 1.4; margin-bottom: 12px;">
-        La verificación dura <strong>6 meses</strong> para corroborar periódicamente que sigan trabajando bien. Para <strong>ferreterías y proveedores</strong>, sirve también para destacar su <strong>material o precio de la semana</strong> ante quienes construyen en Lagos.
+        La verificación dura <strong>6 meses</strong> para corroborar periódicamente que sigan trabajando bien. Para <strong>ferreterías y proveedores</strong>, el paquete aliado incluye verificación y espacio en <strong>Material de la semana</strong> (con foto/logo y enlace directo; máx. <strong>4 lugares</strong>, con lista de espera).
       </p>
 
       <div class="plan-card">
@@ -959,7 +1039,7 @@
 
       <div class="plan-card premium">
         <h4>🛡️ Supervisión Presencial por Ing. Civil ($650 MXN · Vigencia 6 meses)</h4>
-        <p>Visita técnica diurna de <strong>León Ingeniería y Construcción</strong> en obra, taller o negocio. Otorga sello oficial, prioridad alta y opción a <strong>Material de la semana</strong> para proveedores.</p>
+        <p>Visita técnica diurna de <strong>León Ingeniería y Construcción</strong> en obra, taller o negocio. Otorga sello oficial y prioridad alta. Para proveedores, se coordina por acuerdo directo con verificación incluida y espacio semanal sujeto a disponibilidad (4 lugares).</p>
       </div>
 
       <div class="aviso-moderacion">
@@ -1050,9 +1130,9 @@
   <div class="modal-backdrop" id="modalSupervisionBackdrop">
     <div class="modal">
       <h3>Solicitar supervisión de obra</h3>
-      <p class="meta" style="margin-bottom: 10px;"><strong>León Ingeniería y Construcción</strong> · Visitas desde <strong>$550 MXN</strong> en Lagos</p>
+      <p class="meta" style="margin-bottom: 10px;"><strong>León Ingeniería y Construcción</strong> · Visitas puntuales <strong>desde $500 MXN</strong> en Lagos</p>
       <div class="aviso-moderacion">
-        Revisamos avances, plomo, nivel, armados y uso de materiales (con opciones de seguimiento o revisión de materiales). Si tu obra requiere <strong>cálculo estructural</strong> o <strong>geotecnia</strong>, te canalizamos con especialistas de confianza.
+        Revisamos avances, plomo, nivel, armados y uso de materiales ($500 a $850 MXN según visita/alcance). Si tu proyecto requiere <strong>cálculo estructural</strong> o <strong>geotecnia</strong>, te canalizamos con especialistas de confianza.
       </div>
       <form id="formSupervision">
         <div class="campo">
@@ -1066,7 +1146,7 @@
         <div class="campo">
           <label for="etapaSup">¿Qué necesitas revisar o cotizar?</label>
           <select id="etapaSup">
-            <option value="Visita puntual de revisión en obra (desde $550 MXN)">Visita puntual de revisión en obra (desde $550 MXN)</option>
+            <option value="Visita puntual de revisión en obra (desde $500 MXN)">Visita puntual de revisión en obra (desde $500 MXN)</option>
             <option value="Revisión de avance, materiales o estimación">Revisión de avance, materiales o estimación</option>
             <option value="Seguimiento periódico de obra">Seguimiento periódico de obra</option>
             <option value="Canalización a especialista: Cálculo estructural o Geotecnia">Canalización a especialista: Cálculo estructural o Geotecnia</option>
@@ -1105,15 +1185,31 @@
 
     const promosIniciales = [
       {
-        negocio: "Espacio disponible · Ferretería 1",
-        material: "Material o precio especial de la semana",
-        precio: "Consulta disponibilidad",
+        negocio: "Lugar 1 disponible · Ferretería",
+        material: "Cemento, varilla o material de la semana",
+        precio: "Precio especial semanal",
+        imagen: "",
         telefono: TELEFONO_ADMIN_WA
       },
       {
-        negocio: "Espacio disponible · Materiales 2",
-        material: "Block, cemento, arena o grava con entrega local",
-        precio: "Promoción semanal",
+        negocio: "Lugar 2 disponible · Materiales",
+        material: "Block, ladrillo, arena o grava en Lagos",
+        precio: "Oferta por millar / viaje",
+        imagen: "",
+        telefono: TELEFONO_ADMIN_WA
+      },
+      {
+        negocio: "Lugar 3 disponible · Proveedor",
+        material: "Pintura, impermeabilizante o herramienta",
+        precio: "Promoción de temporada",
+        imagen: "",
+        telefono: TELEFONO_ADMIN_WA
+      },
+      {
+        negocio: "Lugar 4 disponible · Renta / Insumos",
+        material: "Andamios, cimbra, equipo o refacciones",
+        precio: "Cotización directa",
+        imagen: "",
         telefono: TELEFONO_ADMIN_WA
       }
     ];
@@ -1148,19 +1244,27 @@
 
     function renderPromosSemana() {
       const visibles = promosSemana.slice(0, 4);
-      promosGridEl.innerHTML = visibles.map(p => {
+      promosGridEl.innerHTML = visibles.map((p, idx) => {
         const msg = encodeURIComponent(`Hola ${p.negocio}, vi su material/promoción de la semana en ChambaObra Lagos (${p.material}).`);
+        const tieneImagen = p.imagen && String(p.imagen).trim() !== "";
+        const bloqueFoto = tieneImagen
+          ? `<img src="${p.imagen}" alt="Foto o logo de ${p.negocio}" class="promo-foto" onerror="this.parentElement.innerHTML='<div class=\\'promo-foto-fallback\\'>🧱 <span>Ferretería / Logo</span></div>'" />`
+          : `<div class="promo-foto-fallback">🧱 <span>Lugar ${idx + 1} · Foto/Logo</span></div>`;
+
         return `
           <div class="promo-card">
             <div>
-              <span class="promo-tag">Material de la semana</span>
+              <div class="promo-foto-wrap">
+                ${bloqueFoto}
+              </div>
+              <span class="promo-tag">Material de la semana · Verificado</span>
               <strong>${p.negocio}</strong>
               <p class="promo-detalle">${p.material}</p>
             </div>
             <div>
-              <div class="promo-precio">${p.precio}</div>
-              <a class="btn-promo-wa" style="margin-top: 6px; width: 100%;" href="https://wa.me/${p.telefono || TELEFONO_ADMIN_WA}?text=${msg}" target="_blank" rel="noopener">
-                Cotizar por WhatsApp
+              <div class="promo-precio-pill">${p.precio || "Consulta precio"}</div>
+              <a class="btn-promo-wa" style="width: 100%;" href="https://wa.me/${p.telefono || TELEFONO_ADMIN_WA}?text=${msg}" target="_blank" rel="noopener">
+                WhatsApp directo
               </a>
             </div>
           </div>
@@ -1465,7 +1569,7 @@
     });
 
     document.getElementById("btnInfoPromoFerre").addEventListener("click", () => {
-      const msg = "Hola León Ingeniería y Construcción, me interesa destacar el material o precio de la semana de mi ferretería/negocio en ChambaObra Lagos.";
+      const msg = "Hola León Ingeniería y Construcción, me interesa el espacio de Material de la semana (con verificación incluida) para mi ferretería/negocio o anotarme en lista de espera si los 4 lugares están ocupados.";
       window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
@@ -1479,9 +1583,14 @@
       const item = publicaciones.find(p => String(p.id) === String(publicacionSeleccionadaId));
       const autor = document.getElementById("autorResena").value.trim() || "Usuario";
       const comentario = document.getElementById("comentarioResena").value.trim() || "";
-      const asunto = encodeURIComponent(`Reporte / Reseña: ${item ? item.nombre : "ChambaObra Lagos"}`);
-      const cuerpo = encodeURIComponent(`Perfil: ${item ? item.nombre : ""}\nAutor: ${autor}\nComentario: ${comentario}`);
-      window.location.href = `mailto:${CORREO_ADMIN}?subject=${asunto}&body=${cuerpo}`;
+      const asunto = `Reporte / Reseña: ${item ? item.nombre : "ChambaObra Lagos"}`;
+      const cuerpo = `Perfil: ${item ? item.nombre : ""}\nAutor: ${autor}\nComentario: ${comentario}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`Para: ${CORREO_ADMIN}\nAsunto: ${asunto}\n\n${cuerpo}`).catch(() => {});
+      }
+      alert(`Correo de contacto: ${CORREO_ADMIN}\nSe copió el texto del reporte por si tu dispositivo no abre app de correo automáticamente.`);
+      window.location.href = `mailto:${CORREO_ADMIN}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
     });
 
     document.getElementById("formResena").addEventListener("submit", async (e) => {
@@ -1636,7 +1745,8 @@
 
       onSnapshot(collection(db, "promos_semana"), (snapPromos) => {
         if (!snapPromos.empty) {
-          promosSemana = snapPromos.docs.map(d => d.data());
+          const docsPromos = snapPromos.docs.map(d => d.data()).slice(0, 4);
+          promosSemana = [...docsPromos, ...promosIniciales.slice(docsPromos.length)].slice(0, 4);
           renderPromosSemana();
         }
       });
