@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChambaObra Lagos | Directorio de Construcción y Empleo en Lagos de Moreno</title>
-  <meta name="description" content="Encuentra maestros, vacantes de obra y proveedores verificados en Lagos de Moreno. Trabajo 100% laguense respaldado por León Ingeniería y Construcción." />
+  <meta name="description" content="Encuentra trabajo, busca trabajadores, maestros y proveedores verificados en Lagos de Moreno. Respaldado por León Ingeniería y Construcción." />
   <meta property="og:title" content="ChambaObra Lagos · Construcción y Empleo" />
-  <meta property="og:description" content="Contrata sin dudas en Lagos de Moreno. Trabajadores y proveedores evaluados en obra." />
+  <meta property="og:description" content="Busca trabajo o contrata trabajadores y proveedores verificados en Lagos de Moreno." />
   <meta property="og:image" content="logo.png" />
   <link rel="icon" type="image/png" href="logo.png" />
 
@@ -497,7 +497,6 @@
 
     .link-solicitar-cambio:hover { color: var(--navy); }
 
-    /* Footer 100% Laguense y Persuasivo */
     footer {
       margin-top: 40px;
       background: var(--navy);
@@ -532,7 +531,6 @@
       text-align: center;
     }
 
-    /* Modales */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -682,7 +680,6 @@
     </div>
   </header>
 
-  <!-- Sección Home / Bienvenida clara -->
   <section class="hero-home">
     <div class="hero-inner">
       <div class="hero-top">
@@ -712,14 +709,13 @@
     </div>
   </section>
 
-  <!-- Barra de actividad en tiempo real -->
   <div class="barra-actividad">
     <div class="actividad-card">
       <div class="estado-vivo">
         <span class="punto-estado" id="puntoEstado"></span>
         <span id="textoEstado">Conectando con ChambaObra Lagos...</span>
       </div>
-      <div class="contadores-rapidos">
+      <div class="contadores-rapidos" id="contadoresRapidos">
         <span>👷 Perfiles: <b id="countPersonal">0</b></span>
         <span>📋 Vacantes activas: <b id="countVacantes">0</b></span>
         <span>🧱 Proveedores: <b id="countProveedores">0</b></span>
@@ -744,19 +740,18 @@
     <section class="feed" id="feed"></section>
   </main>
 
-  <!-- Footer 100% Laguense y Persuasivo -->
   <footer>
     <div class="footer-inner">
       <div>
-        <h4>Hecho en Lagos de Moreno, para nuestra gente trabajadora</h4>
+        <h4>Para quienes buscan trabajo y quienes buscan trabajadores</h4>
         <p>
-          Una iniciativa 100% laguense creada para impulsar a quienes saben hacer bien su jale, fortalecer el comercio local y ayudar a que las familias y constructores de nuestra ciudad contraten con confianza y sin sorpresas.
+          Espacio directo para que maestros, oficiales, chalanes y técnicos de Lagos encuentren chamba, y para que obras, negocios y familias encuentren trabajadores confiables o proveedores locales sin dar vueltas.
         </p>
       </div>
       <div>
-        <h4>Respaldo técnico de León Ingeniería y Construcción</h4>
+        <h4>Hecho en Lagos de Moreno, por León Ingeniería y Construcción</h4>
         <p>
-          Evaluamos en campo con criterio profesional de ingeniería civil. Cada verificación dura <strong>6 meses</strong> para asegurar cumplimiento continuo y darle máxima visibilidad a los mejores maestros, cuadrillas y proveedores de la región.
+          Iniciativa 100% laguense con criterio técnico de ingeniería civil. Cada verificación dura <strong>6 meses</strong> para constatar cumplimiento continuo y dar mayor visibilidad a quienes hacen bien su jale.
         </p>
       </div>
     </div>
@@ -860,7 +855,7 @@
     </div>
   </div>
 
-  <!-- Modal 3: Calificar (Solo para maestros y proveedores) -->
+  <!-- Modal 3: Calificar -->
   <div class="modal-backdrop" id="modalResenaBackdrop">
     <div class="modal">
       <h3 id="tituloModalResena">Calificar</h3>
@@ -948,20 +943,6 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBgY1PT3x59dBex3EPjG5MD9fSRbkwIaNE",
-      authDomain: "chambaobra-lagos.firebaseapp.com",
-      projectId: "chambaobra-lagos",
-      storageBucket: "chambaobra-lagos.firebasestorage.app",
-      messagingSenderId: "291690022067",
-      appId: "1:291690022067:web:dd281d426b3c6e11b21cc6"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const publicacionesRef = collection(db, "publicaciones");
-
-    // Cambia estos dos datos por tu chip empresarial de WhatsApp Business y correo oficial
     const TELEFONO_ADMIN_WA = "5214740000000";
     const CORREO_ADMIN = "contacto@chambaobralagos.com";
     const MAX_PUBLICACIONES_DISPOSITIVO = 2;
@@ -973,6 +954,8 @@
     let publicacionSeleccionadaId = null;
     let publicacionActualizar = null;
     let calificacionSeleccionada = 5;
+    let db = null;
+    let publicacionesRef = null;
 
     const descripcionesEstrellas = {
       1: "1 - Malo",
@@ -1035,49 +1018,6 @@
       return `⏳ Vigente (${dias} ${dias === 1 ? "día restante" : "días restantes"})`;
     }
 
-    const consultaPubs = query(publicacionesRef, orderBy("creadoEn", "desc"));
-    onSnapshot(
-      consultaPubs,
-      (snapshot) => {
-        const ahora = Date.now();
-        const todas = snapshot.docs.map(docSnap => ({
-          id: docSnap.id,
-          ...docSnap.data(),
-          listaResenas: docSnap.data().listaResenas || []
-        }));
-
-        publicaciones = todas.filter(item => {
-          if (item.tipo === "vacante" && item.expiraEn && item.expiraEn < ahora) {
-            return false;
-          }
-          return true;
-        });
-
-        document.getElementById("countPersonal").textContent = publicaciones.filter(p => p.tipo === "personal").length;
-        document.getElementById("countVacantes").textContent = publicaciones.filter(p => p.tipo === "vacante").length;
-        document.getElementById("countProveedores").textContent = publicaciones.filter(p => p.tipo === "proveedor").length;
-
-        puntoEstado.style.background = "#16a34a";
-        if (publicaciones.length > 0) {
-          textoEstado.textContent = `Activo en Lagos · Última actividad: ${tiempoRelativo(publicaciones[0].creadoEn)}`;
-        } else {
-          textoEstado.textContent = "Conectado en vivo · Sé el primero en publicar hoy";
-        }
-
-        renderFeed();
-
-        if (publicacionSeleccionadaId) {
-          const actual = publicaciones.find(p => p.id === publicacionSeleccionadaId);
-          if (actual) renderizarListaResenasModal(actual);
-        }
-      },
-      (error) => {
-        console.error("Error Firestore:", error);
-        puntoEstado.style.background = "#dc2626";
-        textoEstado.textContent = "Sin conexión con la base de datos";
-      }
-    );
-
     function calcularPromedio(listaResenas) {
       if (!listaResenas || listaResenas.length === 0) return 0;
       const suma = listaResenas.reduce((acc, r) => acc + r.estrellas, 0);
@@ -1104,9 +1044,7 @@
         `;
       }
       if (nivel === "digital") {
-        return `
-          <span class="verificado">✓ Verificado (6 meses)</span>
-        `;
+        return `<span class="verificado">✓ Verificado (6 meses)</span>`;
       }
       return `<span class="no-verificado">Por verificar</span>`;
     }
@@ -1131,7 +1069,7 @@
       });
 
       if (filtrados.length === 0) {
-        feedEl.innerHTML = `<p style="grid-column: 1 / -1; color: #6b7280; padding: 12px 0;">No se encontraron resultados con ese filtro.</p>`;
+        feedEl.innerHTML = `<p style="grid-column: 1 / -1; color: #6b7280; padding: 12px 0;">Aún no hay publicaciones que coincidan con este filtro. ¡Sé el primero en publicar arriba!</p>`;
         return;
       }
 
@@ -1329,6 +1267,10 @@
 
     document.getElementById("formResena").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!db) {
+        alert("La base de datos está cargando. Intenta de nuevo en unos segundos.");
+        return;
+      }
       const item = publicaciones.find(p => String(p.id) === String(publicacionSeleccionadaId));
       if (!item || item.tipo === "vacante") return;
 
@@ -1389,6 +1331,10 @@
 
     document.getElementById("formPublicacion").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!publicacionesRef) {
+        alert("La conexión con la base de datos aún no está lista. Revisa tu conexión.");
+        return;
+      }
 
       const pubsPrevias = Number(localStorage.getItem("chambaobra_mis_pubs") || "0");
       if (pubsPrevias >= MAX_PUBLICACIONES_DISPOSITIVO) {
@@ -1421,3 +1367,103 @@
 
       const btnGuardar = document.getElementById("btnGuardarPub");
       btnGuardar.disabled = true;
+      btnGuardar.textContent = "Publicando...";
+
+      try {
+        await addDoc(publicacionesRef, {
+          tipo: tipoSeleccionado,
+          nombre: document.getElementById("nombre").value.trim(),
+          nivelVerificacion: "none",
+          zona: document.getElementById("zona").value.trim(),
+          ofertaProveedor: ofertaProveedor,
+          descripcion: document.getElementById("descripcion").value.trim().slice(0, 220),
+          telefono: telConLada,
+          expiraEn: expiraEn,
+          listaResenas: [],
+          creadoEn: serverTimestamp()
+        });
+
+        localStorage.setItem("chambaobra_mis_pubs", String(pubsPrevias + 1));
+        e.target.reset();
+        contadorCharsEl.textContent = "0 / 220 caracteres";
+        campoDuracion.style.display = "none";
+        campoOfertaProveedor.style.display = "none";
+        modales.pub.classList.remove("abierto");
+      } catch (err) {
+        console.error("Error guardando publicación:", err);
+        alert("No se pudo guardar en Firebase. Revisa tu conexión.");
+      } finally {
+        btnGuardar.disabled = false;
+        btnGuardar.textContent = "Publicar ahora";
+      }
+    });
+
+    // Inicialización segura de Firebase
+    try {
+      const firebaseConfig = {
+        apiKey: "AIzaSyBgY1PT3x59dBex3EPjG5MD9fSRbkwIaNE",
+        authDomain: "chambaobra-lagos.firebaseapp.com",
+        projectId: "chambaobra-lagos",
+        storageBucket: "chambaobra-lagos.firebasestorage.app",
+        messagingSenderId: "291690022067",
+        appId: "1:291690022067:web:dd281d426b3c6e11b21cc6"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      publicacionesRef = collection(db, "publicaciones");
+
+      const consultaPubs = query(publicacionesRef, orderBy("creadoEn", "desc"));
+      onSnapshot(
+        consultaPubs,
+        (snapshot) => {
+          const ahora = Date.now();
+          const todas = snapshot.docs.map(docSnap => ({
+            id: docSnap.id,
+            ...docSnap.data(),
+            listaResenas: docSnap.data().listaResenas || []
+          }));
+
+          publicaciones = todas.filter(item => {
+            if (item.tipo === "vacante" && item.expiraEn && item.expiraEn < ahora) {
+              return false;
+            }
+            return true;
+          });
+
+          document.getElementById("countPersonal").textContent = publicaciones.filter(p => p.tipo === "personal").length;
+          document.getElementById("countVacantes").textContent = publicaciones.filter(p => p.tipo === "vacante").length;
+          document.getElementById("countProveedores").textContent = publicaciones.filter(p => p.tipo === "proveedor").length;
+
+          puntoEstado.style.background = "#16a34a";
+          if (publicaciones.length > 0) {
+            textoEstado.textContent = `Activo en Lagos · Última actividad: ${tiempoRelativo(publicaciones[0].creadoEn)}`;
+          } else {
+            textoEstado.textContent = "Conectado en vivo · Sé el primero en publicar hoy";
+          }
+
+          renderFeed();
+
+          if (publicacionSeleccionadaId) {
+            const actual = publicaciones.find(p => p.id === publicacionSeleccionadaId);
+            if (actual) renderizarListaResenasModal(actual);
+          }
+        },
+        (error) => {
+          console.error("Error Firestore:", error);
+          puntoEstado.style.background = "#dc2626";
+          textoEstado.textContent = "Sin conexión con la base de datos";
+          renderFeed();
+        }
+      );
+    } catch (err) {
+      console.error("Error inicializando Firebase:", err);
+      puntoEstado.style.background = "#dc2626";
+      textoEstado.textContent = "Modo sin conexión temporal";
+      renderFeed();
+    }
+
+    renderFeed();
+  </script>
+</body>
+</html>
