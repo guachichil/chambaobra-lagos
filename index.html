@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChambaObra Lagos | Respaldado por León Ingeniería y Construcción</title>
+  <title>ChambaObra Lagos | Directorio Verificado de Construcción en Lagos de Moreno</title>
+  <meta name="description" content="Encuentra albañiles, electricistas, plomeros, vacantes de obra y proveedores verificados en Lagos de Moreno. Avalado por León Ingeniería y Construcción." />
+  <meta property="og:title" content="ChambaObra Lagos · Construcción y Empleo" />
+  <meta property="og:description" content="Contrata sin dudas en Lagos de Moreno. Trabajadores y proveedores evaluados en obra." />
+  <meta property="og:image" content="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
+
   <style>
     :root {
       --bg: #f3f4f6;
@@ -12,6 +18,7 @@
       --muted: #6b7280;
       --primary: #ea580c;
       --primary-dark: #c2410c;
+      --navy: #14284b;
       --verified: #0284c7;
       --ing-bg: #1e3a8a;
       --ing-border: #f59e0b;
@@ -31,21 +38,22 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 48px;
     }
 
+    /* Header con Logo */
     header {
-      background: #1f2937;
+      background: var(--navy);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.22);
     }
 
     .header-inner {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -54,14 +62,31 @@
       flex-wrap: wrap;
     }
 
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #fff;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      flex-shrink: 0;
+    }
+
     .brand h1 {
-      font-size: 1.25rem;
-      letter-spacing: 0.3px;
+      font-size: 1.2rem;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
     }
 
     .brand span {
-      font-size: 0.78rem;
-      color: #fb923c;
+      font-size: 0.76rem;
+      color: #fdba74;
       display: block;
     }
 
@@ -82,17 +107,11 @@
       cursor: pointer;
     }
 
-    .btn-publicar:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-publicar:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .btn-publicar:hover { background: var(--primary-dark); }
+    .btn-publicar:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-solicitar-verif {
-      background: var(--ing-bg);
+      background: rgba(255,255,255,0.1);
       color: #fff;
       border: 1px solid var(--ing-border);
       padding: 9px 12px;
@@ -102,27 +121,135 @@
       cursor: pointer;
     }
 
-    .container {
-      max-width: 940px;
-      margin: 18px auto 0;
+    .btn-solicitar-verif:hover { background: rgba(255,255,255,0.18); }
+
+    /* Sección Home / Bienvenida Explicativa */
+    .hero-home {
+      background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-texto {
+      max-width: 650px;
+    }
+
+    .hero-texto h2 {
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .hero-texto p {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.45;
+    }
+
+    .btn-toggle-guia {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pasos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .paso-box {
+      background: #fff;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .paso-box strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .paso-box span {
+      font-size: 0.8rem;
+      color: #4b5563;
+      line-height: 1.35;
+      display: block;
+    }
+
+    /* Barra de actividad y métricas de movimiento */
+    .barra-actividad {
+      max-width: 960px;
+      margin: 14px auto 0;
       padding: 0 14px;
     }
 
-    .estado-nube {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 8px;
+    .actividad-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .estado-vivo {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      font-weight: 600;
+      color: #111827;
     }
 
     .punto-estado {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #16a34a;
+      background: #f59e0b;
       display: inline-block;
+    }
+
+    .contadores-rapidos {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    .contadores-rapidos b {
+      color: var(--navy);
+    }
+
+    /* Contenedor Principal */
+    .container {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 14px;
     }
 
     .search-box input {
@@ -130,7 +257,7 @@
       padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       background: #fff;
       margin-bottom: 12px;
     }
@@ -150,7 +277,7 @@
       color: var(--text);
       padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
@@ -169,14 +296,15 @@
     }
 
     .filtro-btn.ing-filtro.activa {
-      background: var(--ing-bg);
+      background: var(--navy);
       border-color: var(--ing-border);
       color: #fff;
     }
 
+    /* Grid de Tarjetas */
     .feed {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 14px;
     }
 
@@ -193,8 +321,16 @@
     }
 
     .tarjeta.destacada-ing {
-      border: 2px solid var(--ing-bg);
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.12);
+      border: 2px solid var(--navy);
+      box-shadow: 0 4px 14px rgba(20, 40, 75, 0.12);
+    }
+
+    .tarjeta-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
     }
 
     .badge-tipo {
@@ -206,7 +342,6 @@
       border-radius: 6px;
       background: #ffedd5;
       color: var(--primary-dark);
-      margin-bottom: 8px;
     }
 
     .badge-tipo.vacante {
@@ -219,6 +354,11 @@
       color: #15803d;
     }
 
+    .tiempo-pub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
     .titulo-fila {
       display: flex;
       align-items: center;
@@ -227,15 +367,16 @@
       margin-bottom: 4px;
     }
 
-    .titulo-fila h2 {
-      font-size: 1.08rem;
+    .titulo-fila h3 {
+      font-size: 1.06rem;
+      color: #111827;
     }
 
     .sello-ing {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: linear-gradient(135deg, #1e3a8a, #172554);
+      gap: 5px;
+      background: linear-gradient(135deg, var(--navy), #1e3a8a);
       color: #fef3c7;
       border: 1px solid #f59e0b;
       font-size: 0.73rem;
@@ -267,15 +408,28 @@
 
     .estrellas {
       color: var(--star);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin: 4px 0;
       font-weight: 600;
     }
 
+    .vigencia-vacante {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin: 4px 0 6px;
+    }
+
     .descripcion {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: #374151;
       line-height: 1.42;
+      word-break: break-word;
     }
 
     .ultima-resena {
@@ -284,12 +438,12 @@
       border-left: 3px solid var(--star);
       padding: 6px 8px;
       border-radius: 4px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #4b5563;
     }
 
     .meta {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       color: var(--muted);
       font-weight: 400;
     }
@@ -336,34 +490,49 @@
       cursor: pointer;
     }
 
+    .fila-editar-perfil {
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .link-solicitar-cambio {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .link-solicitar-cambio:hover {
+      color: var(--navy);
+    }
+
+    /* Modales */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.58);
+      background: rgba(0,0,0,0.6);
       z-index: 50;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-backdrop.abierto {
-      display: flex;
-    }
+    .modal-backdrop.abierto { display: flex; }
 
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 12px;
       padding: 20px;
     }
 
-    .modal h3 {
-      margin-bottom: 10px;
-    }
+    .modal h3 { margin-bottom: 10px; color: var(--navy); }
 
     .aviso-moderacion {
       background: #eff6ff;
@@ -371,8 +540,8 @@
       color: #1e40af;
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: 0.82rem;
-      line-height: 1.35;
+      font-size: 0.81rem;
+      line-height: 1.38;
       margin-bottom: 12px;
     }
 
@@ -385,39 +554,29 @@
     }
 
     .plan-card.premium {
-      border: 1.5px solid var(--ing-bg);
+      border: 1.5px solid var(--navy);
       background: #eff6ff;
     }
 
-    .plan-card h4 {
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-      color: #111827;
-    }
+    .plan-card h4 { font-size: 0.94rem; margin-bottom: 4px; color: #111827; }
+    .plan-card p { font-size: 0.82rem; color: #374151; line-height: 1.38; }
 
-    .plan-card p {
-      font-size: 0.83rem;
-      color: #374151;
-      line-height: 1.35;
-    }
-
-    .campo {
-      margin-bottom: 12px;
-    }
-
-    .campo label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
+    .campo { margin-bottom: 12px; }
+    .campo label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
     .campo input, .campo select, .campo textarea {
       width: 100%;
       padding: 9px 10px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.92rem;
+    }
+
+    .contador-chars {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .modal-botones {
@@ -454,9 +613,7 @@
       line-height: 1;
     }
 
-    .estrella-input.activa {
-      color: var(--star);
-    }
+    .estrella-input.activa { color: var(--star); }
 
     .lista-resenas {
       border-top: 1px solid var(--border);
@@ -472,7 +629,7 @@
       padding: 10px;
       border-radius: 8px;
       border: 1px solid #f3f4f6;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .item-resena-header {
@@ -488,31 +645,74 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>ChambaObra Lagos</h1>
-        <span>Avalado por León Ingeniería y Construcción · Lagos de Moreno</span>
+        <img src="logo.png" alt="Logo ChambaObra Lagos" class="brand-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>ChambaObra Lagos</h1>
+          <span>Avalado por León Ingeniería y Construcción · Lagos de Moreno</span>
+        </div>
       </div>
       <div class="header-actions">
-        <button class="btn-solicitar-verif" id="btnAbrirPlanes" type="button">🛡️ Verificar mi perfil</button>
-        <button class="btn-publicar" id="btnAbrirModal" type="button">+ Publicar</button>
+        <button class="btn-solicitar-verif" id="btnAbrirPlanes" type="button">🛡️ ¿Cómo funciona la verificación?</button>
+        <button class="btn-publicar" id="btnAbrirModal" type="button">+ Publicar gratis</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="estado-nube" id="estadoNube">
-      <span class="punto-estado" id="puntoEstado" style="background: #f59e0b;"></span>
-      <span id="textoEstado">Conectando con la nube de ChambaObra Lagos...</span>
-    </div>
+  <!-- Sección Home / Bienvenida clara -->
+  <section class="hero-home">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-texto">
+          <h2>Contrata sin dudas y encuentra chamba en Lagos de Moreno</h2>
+          <p>
+            Deja de preguntar a ver quién conoce un buen albañil, electricista o proveedor de materiales. Aquí destacan quienes sí cumplen en su trabajo y evitamos estafas mediante reseñas de obras reales y verificación técnica en campo.
+          </p>
+        </div>
+        <button type="button" class="btn-toggle-guia" id="btnToggleGuia">Ocultar guía rápida</button>
+      </div>
 
+      <div class="pasos-grid" id="pasosGuia">
+        <div class="paso-box">
+          <strong>1. Busca por especialidad o colonia</strong>
+          <span>Filtra maestros, chalanes, vacantes de obra o ferreterías locales y contacta directo por WhatsApp.</span>
+        </div>
+        <div class="paso-box">
+          <strong>2. Revisa su historial y sello</strong>
+          <span>Quienes tienen el sello <b>León Ingeniería</b> pasaron revisión de trabajos concluidos o visita en obra.</span>
+        </div>
+        <div class="paso-box">
+          <strong>3. Publica tu oficio o vacante</strong>
+          <span>Regístrate gratis (máx. 2 publicaciones por persona). Las vacantes se ocultan solas al vencer su plazo.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de actividad en tiempo real -->
+  <div class="barra-actividad">
+    <div class="actividad-card">
+      <div class="estado-vivo">
+        <span class="punto-estado" id="puntoEstado"></span>
+        <span id="textoEstado">Conectando con ChambaObra Lagos...</span>
+      </div>
+      <div class="contadores-rapidos" id="contadoresRapidos">
+        <span>👷 Perfiles: <b id="countPersonal">0</b></span>
+        <span>📋 Vacantes activas: <b id="countVacantes">0</b></span>
+        <span>🧱 Proveedores: <b id="countProveedores">0</b></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
     <div class="search-box">
-      <input type="text" id="buscador" placeholder="Buscar albañil, electricista, block, vacante o colonia..." />
+      <input type="text" id="buscador" placeholder="Buscar albañil, electricista, plomero, block, vacante o colonia..." />
     </div>
 
     <div class="filtros" id="filtros">
       <button class="filtro-btn activa" data-categoria="todos">Todo</button>
       <button class="filtro-btn" data-categoria="personal">Maestros y Chalanes</button>
-      <button class="filtro-btn" data-categoria="vacante">Vacantes</button>
-      <button class="filtro-btn" data-categoria="proveedor">Ferreterías</button>
+      <button class="filtro-btn" data-categoria="vacante">Vacantes Vigentes</button>
+      <button class="filtro-btn" data-categoria="proveedor">Proveedores y Ferreterías</button>
       <button class="filtro-btn ing-filtro" id="btnSoloIng" type="button">🛡️ Sello León Ingeniería</button>
       <button class="filtro-btn verificado-filtro" id="btnSoloVerificados" type="button">✓ Verificados</button>
     </div>
@@ -523,78 +723,101 @@
   <!-- Modal 1: Nueva publicación -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
-      <h3>Nueva publicación en ChambaObra Lagos</h3>
+      <h3>Publicar en ChambaObra Lagos</h3>
       <div class="aviso-moderacion">
-        Tu publicación se guardará en línea como <strong>Por verificar</strong>. Solicita revisión digital o visita técnica de <strong>León Ingeniería y Construcción</strong> para destacar arriba.
+        Para mantener el directorio limpio y sin spam, se permiten <strong>máximo 2 publicaciones</strong> por persona y descripciones concretas (hasta 220 caracteres).
       </div>
       <form id="formPublicacion">
         <div class="campo">
-          <label for="tipo">Tipo</label>
+          <label for="tipo">¿Qué deseas publicar?</label>
           <select id="tipo" required>
-            <option value="personal">Maestro / Chalán / Oficial</option>
-            <option value="vacante">Vacante / Busco gente</option>
-            <option value="proveedor">Ferretería / Proveedor</option>
+            <option value="personal">Soy Maestro / Oficial / Chalán (Ofrezco mis servicios)</option>
+            <option value="vacante">Vacante / Busco trabajadores (Empresa o particular)</option>
+            <option value="proveedor">Ferretería / Materiales / Renta de equipo</option>
           </select>
         </div>
+
+        <div class="campo" id="campoDuracionVacante" style="display: none;">
+          <label for="duracionDias">¿Cuánto tiempo estará activa esta vacante?</label>
+          <select id="duracionDias">
+            <option value="7">7 días (1 semana - Se elimina sola al vencer)</option>
+            <option value="15">15 días (2 semanas)</option>
+            <option value="30">30 días (1 mes)</option>
+          </select>
+        </div>
+
         <div class="campo">
-          <label for="nombre">Nombre o empresa</label>
-          <input type="text" id="nombre" placeholder="Ej. Don Beto Albañilería" required />
+          <label for="nombre">Nombre completo, cuadrilla o empresa</label>
+          <input type="text" id="nombre" maxlength="55" placeholder="Ej. Mtro. Juan Pérez / Constructora del Norte" required />
         </div>
         <div class="campo">
-          <label for="zona">Zona o colonia en Lagos</label>
-          <input type="text" id="zona" placeholder="Ej. Col. San Felipe / Libramiento" required />
+          <label for="zona">Zona o colonia en Lagos de Moreno</label>
+          <input type="text" id="zona" maxlength="45" placeholder="Ej. Col. Buenavista / Centro / Libramiento" required />
         </div>
         <div class="campo">
-          <label for="telefono">WhatsApp (10 dígitos)</label>
-          <input type="tel" id="telefono" placeholder="4741234567" required />
+          <label for="telefono">WhatsApp de contacto (10 dígitos)</label>
+          <input type="tel" id="telefono" maxlength="10" placeholder="4741234567" required />
         </div>
         <div class="campo">
-          <label for="descripcion">Especialidad, vacante o materiales</label>
-          <textarea id="descripcion" rows="3" placeholder="Describe experiencia, pago semanal o productos..." required></textarea>
+          <label for="descripcion">Especialidad, requisitos de vacante o materiales</label>
+          <textarea id="descripcion" rows="3" maxlength="220" placeholder="Ej. Oficial albañil: muros, enjarres, losas y cimbra. Trabajo limpio y puntual." required></textarea>
+          <div class="contador-chars">
+            <span>Sé claro y directo</span>
+            <span id="contadorChars">0 / 220 caracteres</span>
+          </div>
         </div>
         <div class="modal-botones">
           <button type="button" class="btn-secundario" id="btnCerrarModal">Cancelar</button>
-          <button type="submit" class="btn-publicar" id="btnGuardarPub">Publicar</button>
+          <button type="submit" class="btn-publicar" id="btnGuardarPub">Publicar ahora</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal 2: Planes de Verificación León Ingeniería y Construcción -->
+  <!-- Modal 2: Explicación de Verificación León Ingeniería y Construcción -->
   <div class="modal-backdrop" id="modalPlanesBackdrop">
     <div class="modal">
-      <h3>Obtén tu Sello de Verificación</h3>
-      <p class="meta" style="margin-bottom: 12px;">Genera más confianza y aparece primero cuando busquen personal o proveedores en Lagos.</p>
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+        <img src="logo.png" alt="Logo" style="width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--navy);" onerror="this.style.display='none'" />
+        <div>
+          <h3 style="margin-bottom: 2px;">¿Por qué verificar tu perfil?</h3>
+          <p class="meta">Respaldado por <strong>León Ingeniería y Construcción</strong></p>
+        </div>
+      </div>
+
+      <p style="font-size: 0.85rem; color: #374151; line-height: 1.4; margin-bottom: 12px;">
+        En la construcción la confianza lo es todo. Los perfiles verificados aparecen <strong>hasta arriba de las búsquedas</strong> y demuestran a los clientes que son trabajadores o negocios reales y cumplidos.
+      </p>
 
       <div class="plan-card">
         <h4>✓ Verificación Digital ($200 MXN)</h4>
-        <p>Revisión remota por WhatsApp de fotos de trabajos concluidos, herramienta o fachada del local y una referencia local. Otorga insignia <strong>✓ Verificado</strong>.</p>
+        <p>Revisamos por WhatsApp fotos de trabajos concluidos, herramienta o fachada del negocio y una referencia de obra local. Otorga la insignia <strong>✓ Verificado</strong>.</p>
       </div>
 
       <div class="plan-card premium">
         <h4>🛡️ Supervisión Presencial por Ing. Civil ($650 MXN)</h4>
-        <p>Un ingeniero de <strong>León Ingeniería y Construcción</strong> acude en horario diurno a verificar calidad en obra concluida, taller o negocio establecido. Otorga sello oficial y máxima prioridad.</p>
+        <p>Acudimos con nuestro chaleco oficial de <strong>ChambaObra Lagos / León Ingeniería</strong> en horario diurno a revisar calidad en obra, taller o local establecido. Otorga el sello dorado y máxima prioridad.</p>
       </div>
 
       <div class="aviso-moderacion">
-        <strong>Protocolo de seguridad:</strong> Todas las visitas requieren ubicación exacta previa, evidencia del trabajo o negocio y se realizan exclusivamente entre 9:00 a. m. y 4:00 p. m.
+        <strong>Protocolo de seguridad:</strong> No pedimos credenciales oficiales por chat. Todas las visitas requieren ubicación exacta previa, evidencia del trabajo o negocio y se realizan de 9:00 a. m. a 4:00 p. m.
       </div>
 
       <div class="modal-botones">
         <button type="button" class="btn-secundario" id="btnCerrarPlanes">Cerrar</button>
-        <button type="button" class="btn-wa" id="btnPedirVerifWA">Solicitar por WhatsApp</button>
+        <button type="button" class="btn-wa" id="btnPedirVerifWA">Solicitar verificación por WhatsApp</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 3: Calificar y enviar reporte -->
+  <!-- Modal 3: Calificar (Solo para maestros y proveedores) -->
   <div class="modal-backdrop" id="modalResenaBackdrop">
     <div class="modal">
-      <h3 id="tituloModalResena">Calificar</h3>
+      <h3 id="tituloModalResena">Calificar trabajo</h3>
       <p class="meta" id="subtituloModalResena" style="margin-bottom: 10px;"></p>
 
       <div class="aviso-moderacion">
-        Indica qué trabajo se concluyó. Puedes publicar tu reseña directamente o enviarla a revisión por <strong>WhatsApp</strong> o <strong>Correo</strong>.
+        Tu opinión ayuda a que los buenos trabajadores de Lagos sobresalgan. Indica qué trabajo se realizó.
       </div>
 
       <form id="formResena">
@@ -611,21 +834,20 @@
         </div>
         <div class="campo">
           <label for="autorResena">Tu nombre o empresa</label>
-          <input type="text" id="autorResena" placeholder="Ej. Arq. Carlos / Obra Centro" required />
+          <input type="text" id="autorResena" maxlength="45" placeholder="Ej. Arq. Carlos / Obra Centro" required />
         </div>
         <div class="campo">
-          <label for="trabajoConcluido">Trabajo concluido o referencia</label>
-          <input type="text" id="trabajoConcluido" placeholder="Ej. Muro y losa concluida en Col. San Felipe" required />
+          <label for="trabajoConcluido">Trabajo concluido o material entregado</label>
+          <input type="text" id="trabajoConcluido" maxlength="70" placeholder="Ej. Enjarre y firme en Col. Buenavista" required />
         </div>
         <div class="campo">
-          <label for="comentarioResena">Tu reseña</label>
-          <textarea id="comentarioResena" rows="2" placeholder="Describe cumplimiento, calidad o puntualidad de pago." required></textarea>
+          <label for="comentarioResena">Tu reseña (máx. 160 caracteres)</label>
+          <textarea id="comentarioResena" rows="2" maxlength="160" placeholder="Describe puntualidad, limpieza y calidad del trabajo." required></textarea>
         </div>
         <div class="modal-botones">
           <button type="button" class="btn-secundario" id="btnCerrarResena">Cerrar</button>
-          <button type="button" class="btn-mail" id="btnEnviarCorreo">Enviar a Correo</button>
-          <button type="button" class="btn-wa" id="btnEnviarWhatsAppAdmin">Enviar a WhatsApp</button>
-          <button type="submit" class="btn-publicar" id="btnGuardarResena">Guardar reseña</button>
+          <button type="button" class="btn-mail" id="btnEnviarCorreo">Reportar a Correo</button>
+          <button type="submit" class="btn-publicar" id="btnGuardarResena">Publicar reseña</button>
         </div>
       </form>
 
@@ -633,7 +855,35 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (Módulos web directos sin npm) -->
+  <!-- Modal 4: Solicitar actualización o baja de perfil -->
+  <div class="modal-backdrop" id="modalActualizarBackdrop">
+    <div class="modal">
+      <h3>Actualizar o dar de baja publicación</h3>
+      <p class="meta" id="subtituloActualizar" style="margin-bottom: 10px;"></p>
+      <div class="aviso-moderacion">
+        Por seguridad, los cambios pasan por autorización del equipo de <strong>ChambaObra Lagos</strong>. Envíanos qué deseas modificar o si quieres dar de baja tu anuncio.
+      </div>
+      <form id="formSolicitarCambio">
+        <div class="campo">
+          <label for="tipoSolicitud">¿Qué deseas hacer?</label>
+          <select id="tipoSolicitud">
+            <option value="Actualizar datos (teléfono, zona o descripción)">Actualizar datos (teléfono, zona o descripción)</option>
+            <option value="Dar de baja / Ya se cubrió la vacante">Dar de baja / Ya se cubrió la vacante</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="detalleCambio">Escribe los datos nuevos o motivo</label>
+          <textarea id="detalleCambio" rows="3" maxlength="200" placeholder="Ej. Cambiar mi teléfono al 474... o agregar que también hago plomería." required></textarea>
+        </div>
+        <div class="modal-botones">
+          <button type="button" class="btn-secundario" id="btnCerrarActualizar">Cancelar</button>
+          <button type="submit" class="btn-wa">Enviar solicitud por WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
@@ -649,7 +899,6 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-    // Configuración de tu proyecto chambaobra-lagos
     const firebaseConfig = {
       apiKey: "AIzaSyBgY1PT3x59dBex3EPjG5MD9fSRbkwIaNE",
       authDomain: "chambaobra-lagos.firebaseapp.com",
@@ -663,55 +912,17 @@
     const db = getFirestore(app);
     const publicacionesRef = collection(db, "publicaciones");
 
-    // Sustituye por el WhatsApp y correo oficiales de León Ingeniería y Construcción
+    // Cambia estos dos datos por tu chip empresarial de WhatsApp Business y correo oficial
     const TELEFONO_ADMIN_WA = "5214740000000";
     const CORREO_ADMIN = "contacto@chambaobralagos.com";
+    const MAX_PUBLICACIONES_DISPOSITIVO = 2;
 
-    // Ejemplos visibles mientras la base de datos aún no tiene registros propios
-    const datosEjemplo = [
-      {
-        id: "ejemplo-1",
-        esEjemplo: true,
-        tipo: "personal",
-        nombre: "Gerardo Mendoza (Ejemplo)",
-        nivelVerificacion: "ingenieria",
-        zona: "Col. Las Palmas, Lagos",
-        descripcion: "Oficial albañil con 12 años de experiencia en muros, castillos, firmes y acabados. Calidad de plomo y nivel validada en campo.",
-        telefono: "524741000001",
-        listaResenas: [
-          {
-            autor: "Ing. Raúl M.",
-            trabajo: "Desplante de muros y aplanados concluidos",
-            estrellas: 5,
-            comentario: "Excelente ejecución en desplante y acabados, cumple especificaciones."
-          }
-        ]
-      },
-      {
-        id: "ejemplo-2",
-        esEjemplo: true,
-        tipo: "proveedor",
-        nombre: "Materiales y Ferretería El Puente (Ejemplo)",
-        nivelVerificacion: "ingenieria",
-        zona: "Salidas a León / Lagos",
-        descripcion: "Venta de cemento, varilla, block, arena y grava. Bodega física verificada y entregas puntuales en Lagos de Moreno.",
-        telefono: "524741000003",
-        listaResenas: [
-          {
-            autor: "Arq. Fernanda",
-            trabajo: "Entrega de cemento y arena en obra",
-            estrellas: 5,
-            comentario: "Entregaron el viaje de arena y cemento el mismo día."
-          }
-        ]
-      }
-    ];
-
-    let publicaciones = [...datosEjemplo];
+    let publicaciones = [];
     let categoriaActiva = "todos";
     let filtroVerif = "todos";
     let textoBusqueda = "";
     let publicacionSeleccionadaId = null;
+    let publicacionActualizar = null;
     let calificacionSeleccionada = 5;
 
     const descripcionesEstrellas = {
@@ -730,36 +941,100 @@
     const puntoEstado = document.getElementById("puntoEstado");
     const textoEstado = document.getElementById("textoEstado");
 
+    // Toggle guía rápida de Home
+    const btnToggleGuia = document.getElementById("btnToggleGuia");
+    const pasosGuia = document.getElementById("pasosGuia");
+    btnToggleGuia.addEventListener("click", () => {
+      const oculto = pasosGuia.style.display === "none";
+      pasosGuia.style.display = oculto ? "grid" : "none";
+      btnToggleGuia.textContent = oculto ? "Ocultar guía rápida" : "Ver cómo funciona";
+    });
+
+    // Mostrar selector de duración solo si elige Vacante
+    const selectTipo = document.getElementById("tipo");
+    const campoDuracion = document.getElementById("campoDuracionVacante");
+    selectTipo.addEventListener("change", () => {
+      campoDuracion.style.display = selectTipo.value === "vacante" ? "block" : "none";
+    });
+
+    // Contador de caracteres en tiempo real
+    const textareaDesc = document.getElementById("descripcion");
+    const contadorCharsEl = document.getElementById("contadorChars");
+    textareaDesc.addEventListener("input", () => {
+      contadorCharsEl.textContent = `${textareaDesc.value.length} / 220 caracteres`;
+    });
+
+    // Formatear tiempo relativo para sensación de movimiento
+    function tiempoRelativo(timestamp) {
+      if (!timestamp || !timestamp.toDate) return "Reciente";
+      const fecha = timestamp.toDate();
+      const diffMs = Date.now() - fecha.getTime();
+      const diffMins = Math.floor(diffMs / 60000);
+      if (diffMins < 2) return "Hace un momento";
+      if (diffMins < 60) return `Hace ${diffMins} min`;
+      const diffHoras = Math.floor(diffMins / 60);
+      if (diffHoras < 24) return `Hace ${diffHoras} ${diffHoras === 1 ? "hora" : "horas"}`;
+      const diffDias = Math.floor(diffHoras / 24);
+      if (diffDias === 1) return "Ayer";
+      return `Hace ${diffDias} días`;
+    }
+
+    function diasRestantesVacante(expiraEnMs) {
+      if (!expiraEnMs) return "Vigente";
+      const diffMs = expiraEnMs - Date.now();
+      if (diffMs <= 0) return null; // Expirada
+      const dias = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      return `⏳ Vigente (${dias} ${dias === 1 ? "día restante" : "días restantes"})`;
+    }
+
     // Escucha en tiempo real de Firestore
     const consultaPubs = query(publicacionesRef, orderBy("creadoEn", "desc"));
     onSnapshot(
       consultaPubs,
       (snapshot) => {
+        const ahora = Date.now();
+        const todas = snapshot.docs.map(docSnap => ({
+          id: docSnap.id,
+          ...docSnap.data(),
+          listaResenas: docSnap.data().listaResenas || []
+        }));
+
+        // Filtrar vacantes cuya vigencia ya expiró
+        publicaciones = todas.filter(item => {
+          if (item.tipo === "vacante" && item.expiraEn && item.expiraEn < ahora) {
+            return false;
+          }
+          return true;
+        });
+
+        // Actualizar métricas de actividad en vivo
+        const nPersonal = publicaciones.filter(p => p.tipo === "personal").length;
+        const nVacantes = publicaciones.filter(p => p.tipo === "vacante").length;
+        const nProveedores = publicaciones.filter(p => p.tipo === "proveedor").length;
+
+        document.getElementById("countPersonal").textContent = nPersonal;
+        document.getElementById("countVacantes").textContent = nVacantes;
+        document.getElementById("countProveedores").textContent = nProveedores;
+
         puntoEstado.style.background = "#16a34a";
-        if (snapshot.empty) {
-          textoEstado.textContent = "Conectado · Mostrando ejemplos (agrega tu primera publicación real)";
-          publicaciones = [...datosEjemplo];
+        if (publicaciones.length > 0) {
+          const ultimaActividad = tiempoRelativo(publicaciones[0].creadoEn);
+          textoEstado.textContent = `Activo en Lagos · Última actividad: ${ultimaActividad}`;
         } else {
-          textoEstado.textContent = `Conectado en vivo · ${snapshot.size} ${snapshot.size === 1 ? "publicación registrada" : "publicaciones registradas"}`;
-          publicaciones = snapshot.docs.map(docSnap => ({
-            id: docSnap.id,
-            esEjemplo: false,
-            ...docSnap.data(),
-            listaResenas: docSnap.data().listaResenas || []
-          }));
+          textoEstado.textContent = "Conectado en vivo · Sé el primero en publicar hoy";
         }
+
         renderFeed();
 
-        // Si el modal de reseñas está abierto, actualizar su lista en vivo
         if (publicacionSeleccionadaId) {
           const actual = publicaciones.find(p => p.id === publicacionSeleccionadaId);
           if (actual) renderizarListaResenasModal(actual);
         }
       },
       (error) => {
-        console.error("Error conectando a Firestore:", error);
+        console.error("Error Firestore:", error);
         puntoEstado.style.background = "#dc2626";
-        textoEstado.textContent = "Aviso: Activa Firestore Database en modo de prueba en tu consola de Firebase.";
+        textoEstado.textContent = "Sin conexión con la base de datos";
       }
     );
 
@@ -770,13 +1045,13 @@
     }
 
     function etiquetaTipo(tipo) {
-      if (tipo === "vacante") return { texto: "Vacante", clase: "vacante" };
-      if (tipo === "proveedor") return { texto: "Proveedor", clase: "proveedor" };
-      return { texto: "Oficio / Chamba", clase: "" };
+      if (tipo === "vacante") return { texto: "Vacante / Empleo", clase: "vacante" };
+      if (tipo === "proveedor") return { texto: "Proveedor / Material", clase: "proveedor" };
+      return { texto: "Oficio / Trabajador", clase: "" };
     }
 
     function renderizarEstrellas(valor) {
-      if (valor === 0) return "☆☆☆☆☆ (Sin calificar)";
+      if (valor === 0) return "☆☆☆☆☆ (Sin reseñas aún)";
       const llenas = Math.round(valor);
       return "★".repeat(llenas) + "☆".repeat(5 - llenas) + ` (${valor.toFixed(1)})`;
     }
@@ -811,46 +1086,64 @@
       });
 
       if (filtrados.length === 0) {
-        feedEl.innerHTML = `<p style="grid-column: 1 / -1; color: #6b7280;">No se encontraron resultados con ese filtro.</p>`;
+        feedEl.innerHTML = `<p style="grid-column: 1 / -1; color: #6b7280; padding: 12px 0;">No se encontraron resultados con ese filtro.</p>`;
         return;
       }
 
       feedEl.innerHTML = filtrados.map(item => {
         const etiqueta = etiquetaTipo(item.tipo);
+        const esVacante = item.tipo === "vacante";
         const promedio = calcularPromedio(item.listaResenas);
         const totalResenas = item.listaResenas.length;
         const ultima = totalResenas > 0 ? item.listaResenas[item.listaResenas.length - 1] : null;
-        const mensajeWA = encodeURIComponent(`Hola ${item.nombre}, vi tu perfil en ChambaObra Lagos.`);
+        const mensajeWA = encodeURIComponent(`Hola ${item.nombre}, vi tu publicación en ChambaObra Lagos.`);
         const esPremium = item.nivelVerificacion === "ingenieria";
+        const textoTiempo = tiempoRelativo(item.creadoEn);
 
         return `
           <article class="tarjeta ${esPremium ? "destacada-ing" : ""}">
             <div>
-              <span class="badge-tipo ${etiqueta.clase}">${etiqueta.texto}</span>
+              <div class="tarjeta-top-meta">
+                <span class="badge-tipo ${etiqueta.clase}">${etiqueta.texto}</span>
+                <span class="tiempo-pub">${textoTiempo}</span>
+              </div>
+
               <div class="titulo-fila">
-                <h2>${item.nombre}</h2>
+                <h3>${item.nombre}</h3>
                 ${item.nivelVerificacion !== "ingenieria" ? renderizarInsignia(item.nivelVerificacion) : ""}
               </div>
               ${item.nivelVerificacion === "ingenieria" ? renderizarInsignia("ingenieria") : ""}
-              <div class="estrellas">
-                ${renderizarEstrellas(promedio)} · <span class="meta">${totalResenas} ${totalResenas === 1 ? "reseña" : "reseñas"}</span>
-              </div>
+
+              ${esVacante
+                ? `<div class="vigencia-vacante">${diasRestantesVacante(item.expiraEn) || "Vacante activa"}</div>`
+                : `<div class="estrellas">${renderizarEstrellas(promedio)} · <span class="meta">${totalResenas} ${totalResenas === 1 ? "reseña" : "reseñas"}</span></div>`
+              }
+
               <p class="descripcion">${item.descripcion}</p>
-              ${ultima ? `
+
+              ${!esVacante && ultima ? `
                 <div class="ultima-resena">
                   "${ultima.comentario}" — <strong>${ultima.autor}</strong>
                   <div class="meta">Trabajo: ${ultima.trabajo}</div>
                 </div>
               ` : ""}
             </div>
+
             <div>
               <p class="meta">📍 ${item.zona}</p>
               <div class="acciones">
                 <a class="btn-wa" href="https://wa.me/${item.telefono}?text=${mensajeWA}" target="_blank" rel="noopener">
                   WhatsApp
                 </a>
-                <button type="button" class="btn-calificar" data-id="${item.id}">
-                  ★ Calificar
+                ${!esVacante ? `
+                  <button type="button" class="btn-calificar" data-id="${item.id}">
+                    ★ Calificar
+                  </button>
+                ` : ""}
+              </div>
+              <div class="fila-editar-perfil">
+                <button type="button" class="link-solicitar-cambio" data-editar-id="${item.id}">
+                  ¿Es tu publicación? Actualizar o dar de baja
                 </button>
               </div>
             </div>
@@ -862,15 +1155,14 @@
     function actualizarSelectorEstrellas(valor) {
       calificacionSeleccionada = valor;
       document.querySelectorAll(".estrella-input").forEach(btn => {
-        const valBtn = Number(btn.dataset.valor);
-        btn.classList.toggle("activa", valBtn <= valor);
+        btn.classList.toggle("activa", Number(btn.dataset.valor) <= valor);
       });
       document.getElementById("textoEstrellas").textContent = descripcionesEstrellas[valor];
     }
 
     function abrirModalResenas(id) {
       const item = publicaciones.find(p => String(p.id) === String(id));
-      if (!item) return;
+      if (!item || item.tipo === "vacante") return;
 
       publicacionSeleccionadaId = item.id;
       document.getElementById("tituloModalResena").textContent = `Reseñas de ${item.nombre}`;
@@ -883,7 +1175,7 @@
     function renderizarListaResenasModal(item) {
       const contenedor = document.getElementById("listaResenasModal");
       if (!item.listaResenas || item.listaResenas.length === 0) {
-        contenedor.innerHTML = `<p class="meta">Aún no hay reseñas. ¡Sé el primero en calificar!</p>`;
+        contenedor.innerHTML = `<p class="meta">Aún no hay reseñas. ¡Sé el primero en calificar su trabajo!</p>`;
         return;
       }
 
@@ -897,29 +1189,13 @@
               <span style="color: var(--star);">${"★".repeat(r.estrellas)}${"☆".repeat(5 - r.estrellas)}</span>
             </div>
             <p>${r.comentario}</p>
-            <div class="meta" style="margin-top: 4px;">Trabajo concluido: ${r.trabajo}</div>
+            <div class="meta" style="margin-top: 4px;">Trabajo: ${r.trabajo}</div>
           </div>
         `).join("")}
       `;
     }
 
-    function obtenerDatosFormularioResena() {
-      const item = publicaciones.find(p => String(p.id) === String(publicacionSeleccionadaId));
-      const autor = document.getElementById("autorResena").value.trim() || "Sin nombre";
-      const trabajo = document.getElementById("trabajoConcluido").value.trim() || "No especificado";
-      const comentario = document.getElementById("comentarioResena").value.trim() || "Sin comentario";
-
-      const resumenTexto =
-        `REVISIÓN CHAMBAOBRA LAGOS\n` +
-        `Perfil evaluado: ${item ? item.nombre : ""}\n` +
-        `Calificación: ${calificacionSeleccionada} estrellas\n` +
-        `Quien califica: ${autor}\n` +
-        `Trabajo concluido: ${trabajo}\n` +
-        `Comentario: ${comentario}`;
-
-      return { item, autor, trabajo, comentario, resumenTexto };
-    }
-
+    // Eventos de filtros y búsqueda
     filtrosEl.addEventListener("click", (e) => {
       const btnCat = e.target.closest(".filtro-btn[data-categoria]");
       if (btnCat) {
@@ -949,63 +1225,86 @@
       renderFeed();
     });
 
+    // Delegación de clics en las tarjetas (Calificar o Actualizar perfil)
     feedEl.addEventListener("click", (e) => {
       const btnCalificar = e.target.closest(".btn-calificar");
       if (btnCalificar) {
         abrirModalResenas(btnCalificar.dataset.id);
+        return;
+      }
+
+      const btnEditar = e.target.closest(".link-solicitar-cambio");
+      if (btnEditar) {
+        const item = publicaciones.find(p => String(p.id) === String(btnEditar.dataset.editarId));
+        if (!item) return;
+        publicacionActualizar = item;
+        document.getElementById("subtituloActualizar").textContent = `Publicación: ${item.nombre} (${item.zona})`;
+        document.getElementById("modalActualizarBackdrop").classList.add("abierto");
       }
     });
 
+    // Enviar solicitud de actualización/baja por WhatsApp al administrador
+    document.getElementById("formSolicitarCambio").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!publicacionActualizar) return;
+
+      const accion = document.getElementById("tipoSolicitud").value;
+      const detalle = document.getElementById("detalleCambio").value.trim();
+
+      const mensaje =
+        `SOLICITUD DE CAMBIO - CHAMBAOBRA LAGOS\n` +
+        `Perfil: ${publicacionActualizar.nombre}\n` +
+        `ID Registro: ${publicacionActualizar.id}\n` +
+        `Acción solicitada: ${accion}\n` +
+        `Detalle: ${detalle}`;
+
+      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener");
+      e.target.reset();
+      document.getElementById("modalActualizarBackdrop").classList.remove("abierto");
+    });
+
+    // Estrellas y reseñas
     document.getElementById("selectorEstrellas").addEventListener("click", (e) => {
       if (e.target.classList.contains("estrella-input")) {
         actualizarSelectorEstrellas(Number(e.target.dataset.valor));
       }
     });
 
-    document.getElementById("btnEnviarWhatsAppAdmin").addEventListener("click", () => {
-      const { resumenTexto } = obtenerDatosFormularioResena();
-      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(resumenTexto)}`, "_blank", "noopener");
-    });
-
     document.getElementById("btnEnviarCorreo").addEventListener("click", () => {
-      const { item, resumenTexto } = obtenerDatosFormularioResena();
-      const asunto = encodeURIComponent(`Revisión de reseña: ${item ? item.nombre : "ChambaObra Lagos"}`);
-      window.location.href = `mailto:${CORREO_ADMIN}?subject=${asunto}&body=${encodeURIComponent(resumenTexto)}`;
+      const item = publicaciones.find(p => String(p.id) === String(publicacionSeleccionadaId));
+      const autor = document.getElementById("autorResena").value.trim() || "Usuario";
+      const comentario = document.getElementById("comentarioResena").value.trim() || "";
+      const asunto = encodeURIComponent(`Reporte / Reseña: ${item ? item.nombre : "ChambaObra Lagos"}`);
+      const cuerpo = encodeURIComponent(`Perfil: ${item ? item.nombre : ""}\nAutor: ${autor}\nComentario: ${comentario}`);
+      window.location.href = `mailto:${CORREO_ADMIN}?subject=${asunto}&body=${cuerpo}`;
     });
 
-    // Guardar reseña en Firebase Firestore
     document.getElementById("formResena").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const { item, autor, trabajo, comentario } = obtenerDatosFormularioResena();
-      if (!item) return;
-
-      if (item.esEjemplo) {
-        alert("Esta es una tarjeta de ejemplo. Crea primero una publicación real con '+ Publicar' para guardar reseñas en la nube.");
-        return;
-      }
+      const item = publicaciones.find(p => String(p.id) === String(publicacionSeleccionadaId));
+      if (!item || item.tipo === "vacante") return;
 
       const btnSubmit = document.getElementById("btnGuardarResena");
       btnSubmit.disabled = true;
       btnSubmit.textContent = "Guardando...";
 
       try {
-        const docRef = doc(db, "publicaciones", item.id);
-        await updateDoc(docRef, {
+        await updateDoc(doc(db, "publicaciones", item.id), {
           listaResenas: arrayUnion({
-            autor,
-            trabajo,
+            autor: document.getElementById("autorResena").value.trim(),
+            trabajo: document.getElementById("trabajoConcluido").value.trim(),
             estrellas: calificacionSeleccionada,
-            comentario
+            comentario: document.getElementById("comentarioResena").value.trim()
           })
         });
         e.target.reset();
         actualizarSelectorEstrellas(5);
       } catch (err) {
         console.error("Error guardando reseña:", err);
-        alert("No se pudo guardar la reseña. Revisa que Firestore esté activo en modo de prueba.");
+        alert("No se pudo guardar la reseña. Intenta de nuevo.");
       } finally {
         btnSubmit.disabled = false;
-        btnSubmit.textContent = "Guardar reseña";
+        btnSubmit.textContent = "Publicar reseña";
       }
     });
 
@@ -1013,23 +1312,23 @@
     const modales = {
       pub: document.getElementById("modalBackdrop"),
       planes: document.getElementById("modalPlanesBackdrop"),
-      resena: document.getElementById("modalResenaBackdrop")
+      resena: document.getElementById("modalResenaBackdrop"),
+      actualizar: document.getElementById("modalActualizarBackdrop")
     };
 
     document.getElementById("btnAbrirModal").addEventListener("click", () => modales.pub.classList.add("abierto"));
     document.getElementById("btnCerrarModal").addEventListener("click", () => modales.pub.classList.remove("abierto"));
-
     document.getElementById("btnAbrirPlanes").addEventListener("click", () => modales.planes.classList.add("abierto"));
     document.getElementById("btnCerrarPlanes").addEventListener("click", () => modales.planes.classList.remove("abierto"));
-
-    document.getElementById("btnPedirVerifWA").addEventListener("click", () => {
-      const msg = "Hola León Ingeniería y Construcción, quiero solicitar la verificación de mi perfil/negocio en ChambaObra Lagos.";
-      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-    });
-
+    document.getElementById("btnCerrarActualizar").addEventListener("click", () => modales.actualizar.classList.remove("abierto"));
     document.getElementById("btnCerrarResena").addEventListener("click", () => {
       publicacionSeleccionadaId = null;
       modales.resena.classList.remove("abierto");
+    });
+
+    document.getElementById("btnPedirVerifWA").addEventListener("click", () => {
+      const msg = "Hola León Ingeniería y Construcción, quiero solicitar la verificación de mi perfil o negocio en ChambaObra Lagos.";
+      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
     Object.values(modales).forEach(backdrop => {
@@ -1041,40 +1340,67 @@
       });
     });
 
-    // Guardar nueva publicación en Firebase Firestore
+    // Guardar nueva publicación con límites anti-spam
     document.getElementById("formPublicacion").addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      // 1. Verificar límite por dispositivo
+      const pubsPrevias = Number(localStorage.getItem("chambaobra_mis_pubs") || "0");
+      if (pubsPrevias >= MAX_PUBLICACIONES_DISPOSITIVO) {
+        alert("Ya alcanzaste el límite de 2 publicaciones desde este dispositivo. Si necesitas actualizar tu anuncio o publicar otro, envíanos un mensaje por WhatsApp.");
+        return;
+      }
+
+      const telLimpio = document.getElementById("telefono").value.replace(/\D/g, "");
+      if (telLimpio.length < 10) {
+        alert("Por favor ingresa un número de WhatsApp válido a 10 dígitos.");
+        return;
+      }
+      const telConLada = telLimpio.startsWith("52") ? telLimpio : `52${telLimpio}`;
+
+      // 2. Verificar si ese teléfono ya tiene 2 publicaciones activas en Firestore
+      const mismasTel = publicaciones.filter(p => p.telefono === telConLada);
+      if (mismasTel.length >= MAX_PUBLICACIONES_DISPOSITIVO) {
+        alert("Este número de WhatsApp ya tiene 2 publicaciones activas. Usa el botón 'Actualizar o dar de baja' en tu tarjeta para modificarla.");
+        return;
+      }
+
+      const tipoSeleccionado = document.getElementById("tipo").value;
+      const diasVigencia = Number(document.getElementById("duracionDias").value || 15);
+      const expiraEn = tipoSeleccionado === "vacante"
+        ? Date.now() + diasVigencia * 24 * 60 * 60 * 1000
+        : null;
+
       const btnGuardar = document.getElementById("btnGuardarPub");
       btnGuardar.disabled = true;
       btnGuardar.textContent = "Publicando...";
 
-      const telLimpio = document.getElementById("telefono").value.replace(/\D/g, "");
-      const telConLada = telLimpio.startsWith("52") ? telLimpio : `52${telLimpio}`;
-
       try {
         await addDoc(publicacionesRef, {
-          tipo: document.getElementById("tipo").value,
+          tipo: tipoSeleccionado,
           nombre: document.getElementById("nombre").value.trim(),
           nivelVerificacion: "none",
           zona: document.getElementById("zona").value.trim(),
-          descripcion: document.getElementById("descripcion").value.trim(),
+          descripcion: document.getElementById("descripcion").value.trim().slice(0, 220),
           telefono: telConLada,
+          expiraEn: expiraEn,
           listaResenas: [],
           creadoEn: serverTimestamp()
         });
 
+        localStorage.setItem("chambaobra_mis_pubs", String(pubsPrevias + 1));
         e.target.reset();
+        contadorCharsEl.textContent = "0 / 220 caracteres";
+        campoDuracion.style.display = "none";
         modales.pub.classList.remove("abierto");
       } catch (err) {
         console.error("Error guardando publicación:", err);
-        alert("No se pudo guardar en Firebase. Verifica que creaste Firestore Database en modo de prueba.");
+        alert("No se pudo guardar en Firebase. Revisa tu conexión.");
       } finally {
         btnGuardar.disabled = false;
-        btnGuardar.textContent = "Publicar";
+        btnGuardar.textContent = "Publicar ahora";
       }
     });
-
-    renderFeed();
   </script>
 </body>
 </html>
