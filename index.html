@@ -111,6 +111,19 @@
     .btn-publicar:hover { background: var(--primary-dark); }
     .btn-publicar:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    .btn-supervision {
+      background: #f59e0b;
+      color: #111827;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-supervision:hover { background: #d97706; color: #fff; }
+
     .btn-solicitar-verif {
       background: rgba(255,255,255,0.1);
       color: #fff;
@@ -184,6 +197,101 @@
       color: #4b5563;
       line-height: 1.35;
       display: block;
+    }
+
+    /* Vitrina Material / Precio de la Semana */
+    .seccion-promos {
+      max-width: 960px;
+      width: 100%;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .promos-box {
+      background: #fff;
+      border: 1.5px solid #fdba74;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .promos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .promos-header h3 {
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .link-anunciar-promo {
+      background: none;
+      border: none;
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .promos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .promo-card {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .promo-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .promo-card strong {
+      font-size: 0.9rem;
+      color: #111827;
+      display: block;
+    }
+
+    .promo-detalle {
+      font-size: 0.82rem;
+      color: #374151;
+      line-height: 1.32;
+    }
+
+    .promo-precio {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .btn-promo-wa {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--whatsapp);
+      color: #fff;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
     .barra-actividad {
@@ -674,6 +782,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button class="btn-supervision" id="btnAbrirSupervision" type="button">📐 Supervisión de obra</button>
         <button class="btn-solicitar-verif" id="btnAbrirPlanes" type="button">🛡️ Verificación (6 meses)</button>
         <button class="btn-publicar" id="btnAbrirModal" type="button">+ Publicar gratis</button>
       </div>
@@ -706,6 +815,17 @@
           <span>Máx. 2 publicaciones por persona, textos breves y vacantes con vigencia automática de 7, 15 o 30 días.</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Vitrina Material / Precio de la Semana para Ferreterías -->
+  <section class="seccion-promos">
+    <div class="promos-box">
+      <div class="promos-header">
+        <h3>🏷️ Material o precio especial de la semana en Lagos</h3>
+        <button type="button" class="link-anunciar-promo" id="btnInfoPromoFerre">¿Quieres destacar el material de la semana de tu ferretería?</button>
+      </div>
+      <div class="promos-grid" id="promosGrid"></div>
     </div>
   </section>
 
@@ -825,13 +945,13 @@
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
         <img src="logo.png" alt="Logo" style="width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--navy);" onerror="this.style.display='none'" />
         <div>
-          <h3 style="margin-bottom: 2px;">Verificación válida por 6 meses</h3>
+          <h3 style="margin-bottom: 2px;">Verificación y publicidad local</h3>
           <p class="meta">Respaldado por <strong>León Ingeniería y Construcción</strong></p>
         </div>
       </div>
 
       <p style="font-size: 0.84rem; color: #374151; line-height: 1.4; margin-bottom: 12px;">
-        La verificación dura <strong>6 meses</strong> porque necesitamos corroborar periódicamente que sigan trabajando bien. Para <strong>ferreterías y proveedores</strong>, también funciona como publicidad destacada para que los clientes y obras de Lagos los ubiquen primero.
+        La verificación dura <strong>6 meses</strong> para corroborar periódicamente que sigan trabajando bien. Para <strong>ferreterías y proveedores</strong>, sirve también para destacar su <strong>material o precio de la semana</strong> ante quienes construyen en Lagos.
       </p>
 
       <div class="plan-card">
@@ -841,7 +961,7 @@
 
       <div class="plan-card premium">
         <h4>🛡️ Supervisión Presencial por Ing. Civil ($650 MXN · Vigencia 6 meses)</h4>
-        <p>Visita técnica diurna de <strong>León Ingeniería y Construcción</strong> en obra, taller o negocio para constatar calidad y operación. Otorga sello oficial, prioridad alta y difusión promocional.</p>
+        <p>Visita técnica diurna de <strong>León Ingeniería y Construcción</strong> en obra, taller o negocio. Otorga sello oficial, prioridad alta y opción a <strong>Material de la semana</strong> para proveedores.</p>
       </div>
 
       <div class="aviso-moderacion">
@@ -928,6 +1048,44 @@
     </div>
   </div>
 
+  <!-- Modal 5: Solicitar Supervisión de Obra -->
+  <div class="modal-backdrop" id="modalSupervisionBackdrop">
+    <div class="modal">
+      <h3>Solicitar supervisión de obra</h3>
+      <p class="meta" style="margin-bottom: 10px;">Servicio técnico de <strong>León Ingeniería y Construcción</strong> en Lagos de Moreno</p>
+      <div class="aviso-moderacion">
+        ¿Ya contrataste maestro o estás avanzando con tu obra? Revisamos avances, plomo, nivel, armados y uso de materiales para que cuides tu inversión.
+      </div>
+      <form id="formSupervision">
+        <div class="campo">
+          <label for="nombreClienteSup">Tu nombre</label>
+          <input type="text" id="nombreClienteSup" maxlength="50" placeholder="Ej. Roberto Ramírez" required />
+        </div>
+        <div class="campo">
+          <label for="coloniaSup">Colonia o zona de la obra</label>
+          <input type="text" id="coloniaSup" maxlength="50" placeholder="Ej. Col. San Felipe / Jardines / Libramiento" required />
+        </div>
+        <div class="campo">
+          <label for="etapaSup">¿Qué etapa o punto quieres revisar?</label>
+          <select id="etapaSup">
+            <option value="Cimentación / Castillos / Armados">Cimentación / Castillos / Armados</option>
+            <option value="Muros / Plomo y nivel / Enjarres">Muros / Plomo y nivel / Enjarres</option>
+            <option value="Losa / Cimbra / Acabados">Losa / Cimbra / Acabados</option>
+            <option value="Revisión general de avance y materiales">Revisión general de avance y materiales</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="notasSup">Detalles adicionales</label>
+          <textarea id="notasSup" rows="2" maxlength="180" placeholder="Ej. Quiero revisar cómo van los muros antes de colar cadena."></textarea>
+        </div>
+        <div class="modal-botones">
+          <button type="button" class="btn-secundario" id="btnCerrarSupervision">Cancelar</button>
+          <button type="submit" class="btn-wa">Pedir visita por WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
@@ -947,6 +1105,23 @@
     const CORREO_ADMIN = "contacto@chambaobralagos.com";
     const MAX_PUBLICACIONES_DISPOSITIVO = 2;
 
+    // Hasta 4 espacios de Material / Precio de la semana (puedes reemplazarlos desde Firestore en la colección 'promos_semana')
+    const promosIniciales = [
+      {
+        negocio: "Espacio disponible · Ferretería 1",
+        material: "Material o precio especial de la semana",
+        precio: "Consulta disponibilidad",
+        telefono: TELEFONO_ADMIN_WA
+      },
+      {
+        negocio: "Espacio disponible · Materiales 2",
+        material: "Block, cemento, arena o grava con entrega local",
+        precio: "Promoción semanal",
+        telefono: TELEFONO_ADMIN_WA
+      }
+    ];
+
+    let promosSemana = [...promosIniciales];
     let publicaciones = [];
     let categoriaActiva = "todos";
     let filtroVerif = "todos";
@@ -966,12 +1141,35 @@
     };
 
     const feedEl = document.getElementById("feed");
+    const promosGridEl = document.getElementById("promosGrid");
     const buscadorEl = document.getElementById("buscador");
     const filtrosEl = document.getElementById("filtros");
     const btnSoloVerificados = document.getElementById("btnSoloVerificados");
     const btnSoloIng = document.getElementById("btnSoloIng");
     const puntoEstado = document.getElementById("puntoEstado");
     const textoEstado = document.getElementById("textoEstado");
+
+    function renderPromosSemana() {
+      const visibles = promosSemana.slice(0, 4);
+      promosGridEl.innerHTML = visibles.map(p => {
+        const msg = encodeURIComponent(`Hola ${p.negocio}, vi su material/promoción de la semana en ChambaObra Lagos (${p.material}).`);
+        return `
+          <div class="promo-card">
+            <div>
+              <span class="promo-tag">Material de la semana</span>
+              <strong>${p.negocio}</strong>
+              <p class="promo-detalle">${p.material}</p>
+            </div>
+            <div>
+              <div class="promo-precio">${p.precio}</div>
+              <a class="btn-promo-wa" style="margin-top: 6px; width: 100%;" href="https://wa.me/${p.telefono || TELEFONO_ADMIN_WA}?text=${msg}" target="_blank" rel="noopener">
+                Cotizar por WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     const btnToggleGuia = document.getElementById("btnToggleGuia");
     const pasosGuia = document.getElementById("pasosGuia");
@@ -1250,6 +1448,30 @@
       document.getElementById("modalActualizarBackdrop").classList.remove("abierto");
     });
 
+    document.getElementById("formSupervision").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cliente = document.getElementById("nombreClienteSup").value.trim();
+      const colonia = document.getElementById("coloniaSup").value.trim();
+      const etapa = document.getElementById("etapaSup").value;
+      const notas = document.getElementById("notasSup").value.trim();
+
+      const mensaje =
+        `SOLICITUD DE SUPERVISIÓN DE OBRA - LEÓN INGENIERÍA\n` +
+        `Cliente: ${cliente}\n` +
+        `Zona/Colonia en Lagos: ${colonia}\n` +
+        `Etapa a revisar: ${etapa}\n` +
+        `Notas: ${notas || "Sin notas adicionales"}`;
+
+      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener");
+      e.target.reset();
+      document.getElementById("modalSupervisionBackdrop").classList.remove("abierto");
+    });
+
+    document.getElementById("btnInfoPromoFerre").addEventListener("click", () => {
+      const msg = "Hola León Ingeniería y Construcción, me interesa destacar el material o precio de la semana de mi ferretería/negocio en ChambaObra Lagos.";
+      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
     document.getElementById("selectorEstrellas").addEventListener("click", (e) => {
       if (e.target.classList.contains("estrella-input")) {
         actualizarSelectorEstrellas(Number(e.target.dataset.valor));
@@ -1302,13 +1524,16 @@
       pub: document.getElementById("modalBackdrop"),
       planes: document.getElementById("modalPlanesBackdrop"),
       resena: document.getElementById("modalResenaBackdrop"),
-      actualizar: document.getElementById("modalActualizarBackdrop")
+      actualizar: document.getElementById("modalActualizarBackdrop"),
+      supervision: document.getElementById("modalSupervisionBackdrop")
     };
 
     document.getElementById("btnAbrirModal").addEventListener("click", () => modales.pub.classList.add("abierto"));
     document.getElementById("btnCerrarModal").addEventListener("click", () => modales.pub.classList.remove("abierto"));
     document.getElementById("btnAbrirPlanes").addEventListener("click", () => modales.planes.classList.add("abierto"));
     document.getElementById("btnCerrarPlanes").addEventListener("click", () => modales.planes.classList.remove("abierto"));
+    document.getElementById("btnAbrirSupervision").addEventListener("click", () => modales.supervision.classList.add("abierto"));
+    document.getElementById("btnCerrarSupervision").addEventListener("click", () => modales.supervision.classList.remove("abierto"));
     document.getElementById("btnCerrarActualizar").addEventListener("click", () => modales.actualizar.classList.remove("abierto"));
     document.getElementById("btnCerrarResena").addEventListener("click", () => {
       publicacionSeleccionadaId = null;
@@ -1398,7 +1623,6 @@
       }
     });
 
-    // Inicialización segura de Firebase
     try {
       const firebaseConfig = {
         apiKey: "AIzaSyBgY1PT3x59dBex3EPjG5MD9fSRbkwIaNE",
@@ -1412,6 +1636,14 @@
       const app = initializeApp(firebaseConfig);
       db = getFirestore(app);
       publicacionesRef = collection(db, "publicaciones");
+
+      // Escucha de promos semanales de ferreterías (si existe la colección promos_semana)
+      onSnapshot(collection(db, "promos_semana"), (snapPromos) => {
+        if (!snapPromos.empty) {
+          promosSemana = snapPromos.docs.map(d => d.data());
+          renderPromosSemana();
+        }
+      });
 
       const consultaPubs = query(publicacionesRef, orderBy("creadoEn", "desc"));
       onSnapshot(
@@ -1463,6 +1695,7 @@
       renderFeed();
     }
 
+    renderPromosSemana();
     renderFeed();
   </script>
 </body>
