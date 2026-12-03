@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChambaObra Lagos | Directorio Verificado de Construcción en Lagos de Moreno</title>
-  <meta name="description" content="Encuentra albañiles, electricistas, plomeros, vacantes de obra y proveedores verificados en Lagos de Moreno. Avalado por León Ingeniería y Construcción." />
+  <title>ChambaObra Lagos | Directorio de Construcción y Empleo en Lagos de Moreno</title>
+  <meta name="description" content="Encuentra maestros, vacantes de obra y proveedores verificados en Lagos de Moreno. Trabajo 100% laguense respaldado por León Ingeniería y Construcción." />
   <meta property="og:title" content="ChambaObra Lagos · Construcción y Empleo" />
   <meta property="og:description" content="Contrata sin dudas en Lagos de Moreno. Trabajadores y proveedores evaluados en obra." />
   <meta property="og:image" content="logo.png" />
@@ -38,10 +38,11 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Header con Logo */
     header {
       background: var(--navy);
       color: #fff;
@@ -123,7 +124,6 @@
 
     .btn-solicitar-verif:hover { background: rgba(255,255,255,0.18); }
 
-    /* Sección Home / Bienvenida Explicativa */
     .hero-home {
       background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
       border-bottom: 1px solid var(--border);
@@ -143,21 +143,9 @@
       flex-wrap: wrap;
     }
 
-    .hero-texto {
-      max-width: 650px;
-    }
-
-    .hero-texto h2 {
-      font-size: 1.25rem;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .hero-texto p {
-      font-size: 0.9rem;
-      color: #374151;
-      line-height: 1.45;
-    }
+    .hero-texto { max-width: 650px; }
+    .hero-texto h2 { font-size: 1.25rem; color: var(--navy); margin-bottom: 6px; }
+    .hero-texto p { font-size: 0.9rem; color: #374151; line-height: 1.45; }
 
     .btn-toggle-guia {
       background: #fff;
@@ -198,9 +186,9 @@
       display: block;
     }
 
-    /* Barra de actividad y métricas de movimiento */
     .barra-actividad {
       max-width: 960px;
+      width: 100%;
       margin: 14px auto 0;
       padding: 0 14px;
     }
@@ -241,15 +229,14 @@
       color: var(--muted);
     }
 
-    .contadores-rapidos b {
-      color: var(--navy);
-    }
+    .contadores-rapidos b { color: var(--navy); }
 
-    /* Contenedor Principal */
     .container {
       max-width: 960px;
+      width: 100%;
       margin: 14px auto 0;
       padding: 0 14px;
+      flex: 1;
     }
 
     .search-box input {
@@ -301,7 +288,6 @@
       color: #fff;
     }
 
-    /* Grid de Tarjetas */
     .feed {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
@@ -344,20 +330,10 @@
       color: var(--primary-dark);
     }
 
-    .badge-tipo.vacante {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
+    .badge-tipo.vacante { background: #dbeafe; color: #1d4ed8; }
+    .badge-tipo.proveedor { background: #dcfce7; color: #15803d; }
 
-    .badge-tipo.proveedor {
-      background: #dcfce7;
-      color: #15803d;
-    }
-
-    .tiempo-pub {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
+    .tiempo-pub { font-size: 0.74rem; color: var(--muted); }
 
     .titulo-fila {
       display: flex;
@@ -367,10 +343,7 @@
       margin-bottom: 4px;
     }
 
-    .titulo-fila h3 {
-      font-size: 1.06rem;
-      color: #111827;
-    }
+    .titulo-fila h3 { font-size: 1.06rem; color: #111827; }
 
     .sello-ing {
       display: inline-flex;
@@ -383,8 +356,15 @@
       padding: 4px 9px;
       border-radius: 6px;
       font-weight: 700;
-      margin: 4px 0 6px;
+      margin: 4px 0 4px;
       width: fit-content;
+    }
+
+    .vigencia-sello {
+      font-size: 0.72rem;
+      color: #0369a1;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
     .verificado {
@@ -423,6 +403,17 @@
       padding: 3px 8px;
       border-radius: 6px;
       margin: 4px 0 6px;
+    }
+
+    .caja-oferta-prov {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.79rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      margin-top: 8px;
+      line-height: 1.35;
     }
 
     .descripcion {
@@ -504,8 +495,41 @@
       cursor: pointer;
     }
 
-    .link-solicitar-cambio:hover {
-      color: var(--navy);
+    .link-solicitar-cambio:hover { color: var(--navy); }
+
+    /* Footer 100% Laguense y Persuasivo */
+    footer {
+      margin-top: 40px;
+      background: var(--navy);
+      color: #e5e7eb;
+      padding: 26px 16px;
+      border-top: 4px solid var(--primary);
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .footer-inner h4 {
+      color: #fdba74;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-cierre {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      text-align: center;
     }
 
     /* Modales */
@@ -525,7 +549,7 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 490px;
+      max-width: 495px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 12px;
@@ -648,11 +672,11 @@
         <img src="logo.png" alt="Logo ChambaObra Lagos" class="brand-logo" onerror="this.style.display='none'" />
         <div>
           <h1>ChambaObra Lagos</h1>
-          <span>Avalado por León Ingeniería y Construcción · Lagos de Moreno</span>
+          <span>Respaldado por León Ingeniería y Construcción · Lagos de Moreno</span>
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn-solicitar-verif" id="btnAbrirPlanes" type="button">🛡️ ¿Cómo funciona la verificación?</button>
+        <button class="btn-solicitar-verif" id="btnAbrirPlanes" type="button">🛡️ Verificación (6 meses)</button>
         <button class="btn-publicar" id="btnAbrirModal" type="button">+ Publicar gratis</button>
       </div>
     </div>
@@ -663,9 +687,9 @@
     <div class="hero-inner">
       <div class="hero-top">
         <div class="hero-texto">
-          <h2>Contrata sin dudas y encuentra chamba en Lagos de Moreno</h2>
+          <h2>Contrata sin dudas y encuentra chamba o proveedores en Lagos</h2>
           <p>
-            Deja de preguntar a ver quién conoce un buen albañil, electricista o proveedor de materiales. Aquí destacan quienes sí cumplen en su trabajo y evitamos estafas mediante reseñas de obras reales y verificación técnica en campo.
+            Evita andar preguntando al vecino o arriesgarte con desconocidos. Aquí los trabajadores, vacantes y ferreterías de nuestra ciudad muestran su oficio y reputación real para que quienes trabajan bien sobresalgan.
           </p>
         </div>
         <button type="button" class="btn-toggle-guia" id="btnToggleGuia">Ocultar guía rápida</button>
@@ -673,16 +697,16 @@
 
       <div class="pasos-grid" id="pasosGuia">
         <div class="paso-box">
-          <strong>1. Busca por especialidad o colonia</strong>
-          <span>Filtra maestros, chalanes, vacantes de obra o ferreterías locales y contacta directo por WhatsApp.</span>
+          <strong>1. Encuentra oficio, vacante o material</strong>
+          <span>Filtra albañiles, electricistas, plomeros, ofertas de empleo o ferreterías de Lagos y contacta directo.</span>
         </div>
         <div class="paso-box">
-          <strong>2. Revisa su historial y sello</strong>
-          <span>Quienes tienen el sello <b>León Ingeniería</b> pasaron revisión de trabajos concluidos o visita en obra.</span>
+          <strong>2. Verificación válida por 6 meses</strong>
+          <span>Revisamos periódicamente trabajos y negocios para comprobar que sigan cumpliendo bien en campo.</span>
         </div>
         <div class="paso-box">
-          <strong>3. Publica tu oficio o vacante</strong>
-          <span>Regístrate gratis (máx. 2 publicaciones por persona). Las vacantes se ocultan solas al vencer su plazo.</span>
+          <strong>3. Reglas claras y sin saturación</strong>
+          <span>Máx. 2 publicaciones por persona, textos breves y vacantes con vigencia automática de 7, 15 o 30 días.</span>
         </div>
       </div>
     </div>
@@ -695,7 +719,7 @@
         <span class="punto-estado" id="puntoEstado"></span>
         <span id="textoEstado">Conectando con ChambaObra Lagos...</span>
       </div>
-      <div class="contadores-rapidos" id="contadoresRapidos">
+      <div class="contadores-rapidos">
         <span>👷 Perfiles: <b id="countPersonal">0</b></span>
         <span>📋 Vacantes activas: <b id="countVacantes">0</b></span>
         <span>🧱 Proveedores: <b id="countProveedores">0</b></span>
@@ -705,14 +729,14 @@
 
   <main class="container">
     <div class="search-box">
-      <input type="text" id="buscador" placeholder="Buscar albañil, electricista, plomero, block, vacante o colonia..." />
+      <input type="text" id="buscador" placeholder="Buscar albañil, electricista, block, cemento, vacante o colonia..." />
     </div>
 
     <div class="filtros" id="filtros">
       <button class="filtro-btn activa" data-categoria="todos">Todo</button>
       <button class="filtro-btn" data-categoria="personal">Maestros y Chalanes</button>
       <button class="filtro-btn" data-categoria="vacante">Vacantes Vigentes</button>
-      <button class="filtro-btn" data-categoria="proveedor">Proveedores y Ferreterías</button>
+      <button class="filtro-btn" data-categoria="proveedor">Ferreterías y Proveedores</button>
       <button class="filtro-btn ing-filtro" id="btnSoloIng" type="button">🛡️ Sello León Ingeniería</button>
       <button class="filtro-btn verificado-filtro" id="btnSoloVerificados" type="button">✓ Verificados</button>
     </div>
@@ -720,12 +744,33 @@
     <section class="feed" id="feed"></section>
   </main>
 
+  <!-- Footer 100% Laguense y Persuasivo -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Hecho en Lagos de Moreno, para nuestra gente trabajadora</h4>
+        <p>
+          Una iniciativa 100% laguense creada para impulsar a quienes saben hacer bien su jale, fortalecer el comercio local y ayudar a que las familias y constructores de nuestra ciudad contraten con confianza y sin sorpresas.
+        </p>
+      </div>
+      <div>
+        <h4>Respaldo técnico de León Ingeniería y Construcción</h4>
+        <p>
+          Evaluamos en campo con criterio profesional de ingeniería civil. Cada verificación dura <strong>6 meses</strong> para asegurar cumplimiento continuo y darle máxima visibilidad a los mejores maestros, cuadrillas y proveedores de la región.
+        </p>
+      </div>
+    </div>
+    <div class="footer-cierre">
+      ChambaObra Lagos · Impulsando el trabajo honesto y la construcción bien hecha en Lagos de Moreno, Jalisco.
+    </div>
+  </footer>
+
   <!-- Modal 1: Nueva publicación -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <h3>Publicar en ChambaObra Lagos</h3>
       <div class="aviso-moderacion">
-        Para mantener el directorio limpio y sin spam, se permiten <strong>máximo 2 publicaciones</strong> por persona y descripciones concretas (hasta 220 caracteres).
+        Límite de <strong>2 publicaciones</strong> por persona y descripciones cortas (máx. 220 caracteres). Si eres proveedor o ferretería, indica qué materiales o servicios manejas.
       </div>
       <form id="formPublicacion">
         <div class="campo">
@@ -733,22 +778,27 @@
           <select id="tipo" required>
             <option value="personal">Soy Maestro / Oficial / Chalán (Ofrezco mis servicios)</option>
             <option value="vacante">Vacante / Busco trabajadores (Empresa o particular)</option>
-            <option value="proveedor">Ferretería / Materiales / Renta de equipo</option>
+            <option value="proveedor">Ferretería / Proveedor (Materiales, renta o insumos)</option>
           </select>
         </div>
 
         <div class="campo" id="campoDuracionVacante" style="display: none;">
           <label for="duracionDias">¿Cuánto tiempo estará activa esta vacante?</label>
           <select id="duracionDias">
-            <option value="7">7 días (1 semana - Se elimina sola al vencer)</option>
+            <option value="7">7 días (1 semana - Se oculta sola al vencer)</option>
             <option value="15">15 días (2 semanas)</option>
             <option value="30">30 días (1 mes)</option>
           </select>
         </div>
 
+        <div class="campo" id="campoOfertaProveedor" style="display: none;">
+          <label for="ofertaProveedor">¿Qué materiales, marcas o servicios ofreces?</label>
+          <input type="text" id="ofertaProveedor" maxlength="100" placeholder="Ej. Cemento, varilla, block, arena, entrega a domicilio" />
+        </div>
+
         <div class="campo">
-          <label for="nombre">Nombre completo, cuadrilla o empresa</label>
-          <input type="text" id="nombre" maxlength="55" placeholder="Ej. Mtro. Juan Pérez / Constructora del Norte" required />
+          <label for="nombre">Nombre completo, cuadrilla, negocio o empresa</label>
+          <input type="text" id="nombre" maxlength="55" placeholder="Ej. Mtro. Juan Pérez / Ferretería del Puente" required />
         </div>
         <div class="campo">
           <label for="zona">Zona o colonia en Lagos de Moreno</label>
@@ -759,10 +809,10 @@
           <input type="tel" id="telefono" maxlength="10" placeholder="4741234567" required />
         </div>
         <div class="campo">
-          <label for="descripcion">Especialidad, requisitos de vacante o materiales</label>
-          <textarea id="descripcion" rows="3" maxlength="220" placeholder="Ej. Oficial albañil: muros, enjarres, losas y cimbra. Trabajo limpio y puntual." required></textarea>
+          <label for="descripcion">Detalles (especialidad, vacante o condiciones de entrega)</label>
+          <textarea id="descripcion" rows="3" maxlength="220" placeholder="Describe experiencia, horario o cobertura de forma clara." required></textarea>
           <div class="contador-chars">
-            <span>Sé claro y directo</span>
+            <span>Texto breve y directo</span>
             <span id="contadorChars">0 / 220 caracteres</span>
           </div>
         </div>
@@ -774,38 +824,38 @@
     </div>
   </div>
 
-  <!-- Modal 2: Explicación de Verificación León Ingeniería y Construcción -->
+  <!-- Modal 2: Planes y Vigencia de 6 Meses -->
   <div class="modal-backdrop" id="modalPlanesBackdrop">
     <div class="modal">
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
         <img src="logo.png" alt="Logo" style="width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--navy);" onerror="this.style.display='none'" />
         <div>
-          <h3 style="margin-bottom: 2px;">¿Por qué verificar tu perfil?</h3>
+          <h3 style="margin-bottom: 2px;">Verificación válida por 6 meses</h3>
           <p class="meta">Respaldado por <strong>León Ingeniería y Construcción</strong></p>
         </div>
       </div>
 
-      <p style="font-size: 0.85rem; color: #374151; line-height: 1.4; margin-bottom: 12px;">
-        En la construcción la confianza lo es todo. Los perfiles verificados aparecen <strong>hasta arriba de las búsquedas</strong> y demuestran a los clientes que son trabajadores o negocios reales y cumplidos.
+      <p style="font-size: 0.84rem; color: #374151; line-height: 1.4; margin-bottom: 12px;">
+        La verificación dura <strong>6 meses</strong> porque necesitamos corroborar periódicamente que sigan trabajando bien. Para <strong>ferreterías y proveedores</strong>, también funciona como publicidad destacada para que los clientes y obras de Lagos los ubiquen primero.
       </p>
 
       <div class="plan-card">
-        <h4>✓ Verificación Digital ($200 MXN)</h4>
-        <p>Revisamos por WhatsApp fotos de trabajos concluidos, herramienta o fachada del negocio y una referencia de obra local. Otorga la insignia <strong>✓ Verificado</strong>.</p>
+        <h4>✓ Verificación Digital ($200 MXN · Vigencia 6 meses)</h4>
+        <p>Revisión remota por WhatsApp de fotos de trabajos concluidos o catálogo/fachada de proveedor y referencia local. Otorga insignia <strong>✓ Verificado</strong>.</p>
       </div>
 
       <div class="plan-card premium">
-        <h4>🛡️ Supervisión Presencial por Ing. Civil ($650 MXN)</h4>
-        <p>Acudimos con nuestro chaleco oficial de <strong>ChambaObra Lagos / León Ingeniería</strong> en horario diurno a revisar calidad en obra, taller o local establecido. Otorga el sello dorado y máxima prioridad.</p>
+        <h4>🛡️ Supervisión Presencial por Ing. Civil ($650 MXN · Vigencia 6 meses)</h4>
+        <p>Visita técnica diurna de <strong>León Ingeniería y Construcción</strong> en obra, taller o negocio para constatar calidad y operación. Otorga sello oficial, prioridad alta y difusión promocional.</p>
       </div>
 
       <div class="aviso-moderacion">
-        <strong>Protocolo de seguridad:</strong> No pedimos credenciales oficiales por chat. Todas las visitas requieren ubicación exacta previa, evidencia del trabajo o negocio y se realizan de 9:00 a. m. a 4:00 p. m.
+        <strong>Protocolo de seguridad:</strong> No pedimos credenciales oficiales por chat. Las visitas requieren ubicación exacta previa, evidencia del trabajo o negocio y se realizan de 9:00 a. m. a 4:00 p. m.
       </div>
 
       <div class="modal-botones">
         <button type="button" class="btn-secundario" id="btnCerrarPlanes">Cerrar</button>
-        <button type="button" class="btn-wa" id="btnPedirVerifWA">Solicitar verificación por WhatsApp</button>
+        <button type="button" class="btn-wa" id="btnPedirVerifWA">Solicitar por WhatsApp</button>
       </div>
     </div>
   </div>
@@ -813,11 +863,11 @@
   <!-- Modal 3: Calificar (Solo para maestros y proveedores) -->
   <div class="modal-backdrop" id="modalResenaBackdrop">
     <div class="modal">
-      <h3 id="tituloModalResena">Calificar trabajo</h3>
+      <h3 id="tituloModalResena">Calificar</h3>
       <p class="meta" id="subtituloModalResena" style="margin-bottom: 10px;"></p>
 
       <div class="aviso-moderacion">
-        Tu opinión ayuda a que los buenos trabajadores de Lagos sobresalgan. Indica qué trabajo se realizó.
+        Tu reseña ayuda a que los buenos maestros y proveedores de Lagos sobresalgan. Indica qué trabajo o surtido se realizó.
       </div>
 
       <form id="formResena">
@@ -837,12 +887,12 @@
           <input type="text" id="autorResena" maxlength="45" placeholder="Ej. Arq. Carlos / Obra Centro" required />
         </div>
         <div class="campo">
-          <label for="trabajoConcluido">Trabajo concluido o material entregado</label>
-          <input type="text" id="trabajoConcluido" maxlength="70" placeholder="Ej. Enjarre y firme en Col. Buenavista" required />
+          <label for="trabajoConcluido">Trabajo concluido o material surtido</label>
+          <input type="text" id="trabajoConcluido" maxlength="70" placeholder="Ej. Enjarre y firme / Surtido de block y cemento" required />
         </div>
         <div class="campo">
           <label for="comentarioResena">Tu reseña (máx. 160 caracteres)</label>
-          <textarea id="comentarioResena" rows="2" maxlength="160" placeholder="Describe puntualidad, limpieza y calidad del trabajo." required></textarea>
+          <textarea id="comentarioResena" rows="2" maxlength="160" placeholder="Describe cumplimiento, calidad o atención." required></textarea>
         </div>
         <div class="modal-botones">
           <button type="button" class="btn-secundario" id="btnCerrarResena">Cerrar</button>
@@ -855,35 +905,34 @@
     </div>
   </div>
 
-  <!-- Modal 4: Solicitar actualización o baja de perfil -->
+  <!-- Modal 4: Solicitar actualización o baja -->
   <div class="modal-backdrop" id="modalActualizarBackdrop">
     <div class="modal">
       <h3>Actualizar o dar de baja publicación</h3>
       <p class="meta" id="subtituloActualizar" style="margin-bottom: 10px;"></p>
       <div class="aviso-moderacion">
-        Por seguridad, los cambios pasan por autorización del equipo de <strong>ChambaObra Lagos</strong>. Envíanos qué deseas modificar o si quieres dar de baja tu anuncio.
+        Las actualizaciones pasan por revisión de <strong>ChambaObra Lagos</strong> para evitar abusos. Envía qué deseas cambiar o dar de baja.
       </div>
       <form id="formSolicitarCambio">
         <div class="campo">
           <label for="tipoSolicitud">¿Qué deseas hacer?</label>
           <select id="tipoSolicitud">
-            <option value="Actualizar datos (teléfono, zona o descripción)">Actualizar datos (teléfono, zona o descripción)</option>
+            <option value="Actualizar datos (teléfono, zona, oferta o descripción)">Actualizar datos (teléfono, zona, oferta o descripción)</option>
             <option value="Dar de baja / Ya se cubrió la vacante">Dar de baja / Ya se cubrió la vacante</option>
           </select>
         </div>
         <div class="campo">
           <label for="detalleCambio">Escribe los datos nuevos o motivo</label>
-          <textarea id="detalleCambio" rows="3" maxlength="200" placeholder="Ej. Cambiar mi teléfono al 474... o agregar que también hago plomería." required></textarea>
+          <textarea id="detalleCambio" rows="3" maxlength="200" placeholder="Ej. Cambiar número o agregar que surtimos arena y grava." required></textarea>
         </div>
         <div class="modal-botones">
           <button type="button" class="btn-secundario" id="btnCerrarActualizar">Cancelar</button>
-          <button type="submit" class="btn-wa">Enviar solicitud por WhatsApp</button>
+          <button type="submit" class="btn-wa">Enviar por WhatsApp</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import {
@@ -941,7 +990,6 @@
     const puntoEstado = document.getElementById("puntoEstado");
     const textoEstado = document.getElementById("textoEstado");
 
-    // Toggle guía rápida de Home
     const btnToggleGuia = document.getElementById("btnToggleGuia");
     const pasosGuia = document.getElementById("pasosGuia");
     btnToggleGuia.addEventListener("click", () => {
@@ -950,21 +998,21 @@
       btnToggleGuia.textContent = oculto ? "Ocultar guía rápida" : "Ver cómo funciona";
     });
 
-    // Mostrar selector de duración solo si elige Vacante
     const selectTipo = document.getElementById("tipo");
     const campoDuracion = document.getElementById("campoDuracionVacante");
+    const campoOfertaProveedor = document.getElementById("campoOfertaProveedor");
+
     selectTipo.addEventListener("change", () => {
       campoDuracion.style.display = selectTipo.value === "vacante" ? "block" : "none";
+      campoOfertaProveedor.style.display = selectTipo.value === "proveedor" ? "block" : "none";
     });
 
-    // Contador de caracteres en tiempo real
     const textareaDesc = document.getElementById("descripcion");
     const contadorCharsEl = document.getElementById("contadorChars");
     textareaDesc.addEventListener("input", () => {
       contadorCharsEl.textContent = `${textareaDesc.value.length} / 220 caracteres`;
     });
 
-    // Formatear tiempo relativo para sensación de movimiento
     function tiempoRelativo(timestamp) {
       if (!timestamp || !timestamp.toDate) return "Reciente";
       const fecha = timestamp.toDate();
@@ -982,12 +1030,11 @@
     function diasRestantesVacante(expiraEnMs) {
       if (!expiraEnMs) return "Vigente";
       const diffMs = expiraEnMs - Date.now();
-      if (diffMs <= 0) return null; // Expirada
+      if (diffMs <= 0) return null;
       const dias = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
       return `⏳ Vigente (${dias} ${dias === 1 ? "día restante" : "días restantes"})`;
     }
 
-    // Escucha en tiempo real de Firestore
     const consultaPubs = query(publicacionesRef, orderBy("creadoEn", "desc"));
     onSnapshot(
       consultaPubs,
@@ -999,7 +1046,6 @@
           listaResenas: docSnap.data().listaResenas || []
         }));
 
-        // Filtrar vacantes cuya vigencia ya expiró
         publicaciones = todas.filter(item => {
           if (item.tipo === "vacante" && item.expiraEn && item.expiraEn < ahora) {
             return false;
@@ -1007,19 +1053,13 @@
           return true;
         });
 
-        // Actualizar métricas de actividad en vivo
-        const nPersonal = publicaciones.filter(p => p.tipo === "personal").length;
-        const nVacantes = publicaciones.filter(p => p.tipo === "vacante").length;
-        const nProveedores = publicaciones.filter(p => p.tipo === "proveedor").length;
-
-        document.getElementById("countPersonal").textContent = nPersonal;
-        document.getElementById("countVacantes").textContent = nVacantes;
-        document.getElementById("countProveedores").textContent = nProveedores;
+        document.getElementById("countPersonal").textContent = publicaciones.filter(p => p.tipo === "personal").length;
+        document.getElementById("countVacantes").textContent = publicaciones.filter(p => p.tipo === "vacante").length;
+        document.getElementById("countProveedores").textContent = publicaciones.filter(p => p.tipo === "proveedor").length;
 
         puntoEstado.style.background = "#16a34a";
         if (publicaciones.length > 0) {
-          const ultimaActividad = tiempoRelativo(publicaciones[0].creadoEn);
-          textoEstado.textContent = `Activo en Lagos · Última actividad: ${ultimaActividad}`;
+          textoEstado.textContent = `Activo en Lagos · Última actividad: ${tiempoRelativo(publicaciones[0].creadoEn)}`;
         } else {
           textoEstado.textContent = "Conectado en vivo · Sé el primero en publicar hoy";
         }
@@ -1046,7 +1086,7 @@
 
     function etiquetaTipo(tipo) {
       if (tipo === "vacante") return { texto: "Vacante / Empleo", clase: "vacante" };
-      if (tipo === "proveedor") return { texto: "Proveedor / Material", clase: "proveedor" };
+      if (tipo === "proveedor") return { texto: "Ferretería / Proveedor", clase: "proveedor" };
       return { texto: "Oficio / Trabajador", clase: "" };
     }
 
@@ -1058,10 +1098,15 @@
 
     function renderizarInsignia(nivel) {
       if (nivel === "ingenieria") {
-        return `<div class="sello-ing">🛡️ Verificado por León Ingeniería y Construcción</div>`;
+        return `
+          <div class="sello-ing">🛡️ Verificado por León Ingeniería y Construcción</div>
+          <div class="vigencia-sello">Vigencia de verificación: 6 meses · Destacado</div>
+        `;
       }
       if (nivel === "digital") {
-        return `<span class="verificado">✓ Verificado</span>`;
+        return `
+          <span class="verificado">✓ Verificado (6 meses)</span>
+        `;
       }
       return `<span class="no-verificado">Por verificar</span>`;
     }
@@ -1080,7 +1125,7 @@
         } else if (filtroVerif === "verificados") {
           coincideVerif = item.nivelVerificacion === "ingenieria" || item.nivelVerificacion === "digital";
         }
-        const texto = `${item.nombre} ${item.zona} ${item.descripcion}`.toLowerCase();
+        const texto = `${item.nombre} ${item.zona} ${item.descripcion} ${item.ofertaProveedor || ""}`.toLowerCase();
         const coincideTexto = texto.includes(textoBusqueda.toLowerCase());
         return coincideCategoria && coincideVerif && coincideTexto;
       });
@@ -1093,6 +1138,7 @@
       feedEl.innerHTML = filtrados.map(item => {
         const etiqueta = etiquetaTipo(item.tipo);
         const esVacante = item.tipo === "vacante";
+        const esProveedor = item.tipo === "proveedor";
         const promedio = calcularPromedio(item.listaResenas);
         const totalResenas = item.listaResenas.length;
         const ultima = totalResenas > 0 ? item.listaResenas[item.listaResenas.length - 1] : null;
@@ -1121,10 +1167,16 @@
 
               <p class="descripcion">${item.descripcion}</p>
 
+              ${esProveedor && item.ofertaProveedor ? `
+                <div class="caja-oferta-prov">
+                  <strong>Ofrece:</strong> ${item.ofertaProveedor}
+                </div>
+              ` : ""}
+
               ${!esVacante && ultima ? `
                 <div class="ultima-resena">
                   "${ultima.comentario}" — <strong>${ultima.autor}</strong>
-                  <div class="meta">Trabajo: ${ultima.trabajo}</div>
+                  <div class="meta">Trabajo/surtido: ${ultima.trabajo}</div>
                 </div>
               ` : ""}
             </div>
@@ -1175,7 +1227,7 @@
     function renderizarListaResenasModal(item) {
       const contenedor = document.getElementById("listaResenasModal");
       if (!item.listaResenas || item.listaResenas.length === 0) {
-        contenedor.innerHTML = `<p class="meta">Aún no hay reseñas. ¡Sé el primero en calificar su trabajo!</p>`;
+        contenedor.innerHTML = `<p class="meta">Aún no hay reseñas. ¡Sé el primero en calificar!</p>`;
         return;
       }
 
@@ -1189,13 +1241,12 @@
               <span style="color: var(--star);">${"★".repeat(r.estrellas)}${"☆".repeat(5 - r.estrellas)}</span>
             </div>
             <p>${r.comentario}</p>
-            <div class="meta" style="margin-top: 4px;">Trabajo: ${r.trabajo}</div>
+            <div class="meta" style="margin-top: 4px;">Trabajo/surtido: ${r.trabajo}</div>
           </div>
         `).join("")}
       `;
     }
 
-    // Eventos de filtros y búsqueda
     filtrosEl.addEventListener("click", (e) => {
       const btnCat = e.target.closest(".filtro-btn[data-categoria]");
       if (btnCat) {
@@ -1225,7 +1276,6 @@
       renderFeed();
     });
 
-    // Delegación de clics en las tarjetas (Calificar o Actualizar perfil)
     feedEl.addEventListener("click", (e) => {
       const btnCalificar = e.target.closest(".btn-calificar");
       if (btnCalificar) {
@@ -1243,7 +1293,6 @@
       }
     });
 
-    // Enviar solicitud de actualización/baja por WhatsApp al administrador
     document.getElementById("formSolicitarCambio").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!publicacionActualizar) return;
@@ -1263,7 +1312,6 @@
       document.getElementById("modalActualizarBackdrop").classList.remove("abierto");
     });
 
-    // Estrellas y reseñas
     document.getElementById("selectorEstrellas").addEventListener("click", (e) => {
       if (e.target.classList.contains("estrella-input")) {
         actualizarSelectorEstrellas(Number(e.target.dataset.valor));
@@ -1308,7 +1356,6 @@
       }
     });
 
-    // Modales apertura/cierre
     const modales = {
       pub: document.getElementById("modalBackdrop"),
       planes: document.getElementById("modalPlanesBackdrop"),
@@ -1327,7 +1374,7 @@
     });
 
     document.getElementById("btnPedirVerifWA").addEventListener("click", () => {
-      const msg = "Hola León Ingeniería y Construcción, quiero solicitar la verificación de mi perfil o negocio en ChambaObra Lagos.";
+      const msg = "Hola León Ingeniería y Construcción, quiero solicitar verificación (vigencia de 6 meses) en ChambaObra Lagos.";
       window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
@@ -1340,28 +1387,25 @@
       });
     });
 
-    // Guardar nueva publicación con límites anti-spam
     document.getElementById("formPublicacion").addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // 1. Verificar límite por dispositivo
       const pubsPrevias = Number(localStorage.getItem("chambaobra_mis_pubs") || "0");
       if (pubsPrevias >= MAX_PUBLICACIONES_DISPOSITIVO) {
-        alert("Ya alcanzaste el límite de 2 publicaciones desde este dispositivo. Si necesitas actualizar tu anuncio o publicar otro, envíanos un mensaje por WhatsApp.");
+        alert("Ya alcanzaste el límite de 2 publicaciones desde este dispositivo. Si necesitas cambios o publicar otro, escríbenos por WhatsApp.");
         return;
       }
 
       const telLimpio = document.getElementById("telefono").value.replace(/\D/g, "");
       if (telLimpio.length < 10) {
-        alert("Por favor ingresa un número de WhatsApp válido a 10 dígitos.");
+        alert("Ingresa un número de WhatsApp válido a 10 dígitos.");
         return;
       }
       const telConLada = telLimpio.startsWith("52") ? telLimpio : `52${telLimpio}`;
 
-      // 2. Verificar si ese teléfono ya tiene 2 publicaciones activas en Firestore
       const mismasTel = publicaciones.filter(p => p.telefono === telConLada);
       if (mismasTel.length >= MAX_PUBLICACIONES_DISPOSITIVO) {
-        alert("Este número de WhatsApp ya tiene 2 publicaciones activas. Usa el botón 'Actualizar o dar de baja' en tu tarjeta para modificarla.");
+        alert("Este número de WhatsApp ya tiene 2 publicaciones activas. Usa 'Actualizar o dar de baja' en tu tarjeta.");
         return;
       }
 
@@ -1371,36 +1415,9 @@
         ? Date.now() + diasVigencia * 24 * 60 * 60 * 1000
         : null;
 
+      const ofertaProveedor = tipoSeleccionado === "proveedor"
+        ? document.getElementById("ofertaProveedor").value.trim()
+        : "";
+
       const btnGuardar = document.getElementById("btnGuardarPub");
       btnGuardar.disabled = true;
-      btnGuardar.textContent = "Publicando...";
-
-      try {
-        await addDoc(publicacionesRef, {
-          tipo: tipoSeleccionado,
-          nombre: document.getElementById("nombre").value.trim(),
-          nivelVerificacion: "none",
-          zona: document.getElementById("zona").value.trim(),
-          descripcion: document.getElementById("descripcion").value.trim().slice(0, 220),
-          telefono: telConLada,
-          expiraEn: expiraEn,
-          listaResenas: [],
-          creadoEn: serverTimestamp()
-        });
-
-        localStorage.setItem("chambaobra_mis_pubs", String(pubsPrevias + 1));
-        e.target.reset();
-        contadorCharsEl.textContent = "0 / 220 caracteres";
-        campoDuracion.style.display = "none";
-        modales.pub.classList.remove("abierto");
-      } catch (err) {
-        console.error("Error guardando publicación:", err);
-        alert("No se pudo guardar en Firebase. Revisa tu conexión.");
-      } finally {
-        btnGuardar.disabled = false;
-        btnGuardar.textContent = "Publicar ahora";
-      }
-    });
-  </script>
-</body>
-</html>
