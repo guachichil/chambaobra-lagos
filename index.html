@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChambaObra Lagos | Directorio de Construcción y Empleo en Lagos de Moreno</title>
-  <meta name="description" content="Encuentra trabajo, busca trabajadores, maestros y proveedores verificados en Lagos de Moreno. Respaldado por León Ingeniería y Construcción." />
-  <meta property="og:title" content="ChambaObra Lagos · Construcción y Empleo" />
-  <meta property="og:description" content="Busca trabajo o contrata trabajadores y proveedores verificados en Lagos de Moreno." />
+  <title>ChambaObra Lagos | Directorio de Construcción, Empleo y Ferreterías en Lagos de Moreno</title>
+  <meta name="description" content="Directorio local en Lagos de Moreno donde trabajadores, vacantes y ferreterías se anuncian para que quienes buscan quién haga un trabajo o surta material los encuentren directo." />
+  <meta property="og:title" content="ChambaObra Lagos · Directorio Local" />
+  <meta property="og:description" content="Publica tu oficio, vacante o ferretería, o entra a buscar quién haga el trabajo en Lagos de Moreno." />
   <meta property="og:image" content="logo.png" />
   <link rel="icon" type="image/png" href="logo.png" />
 
@@ -20,7 +20,6 @@
       --primary-dark: #c2410c;
       --navy: #14284b;
       --verified: #0284c7;
-      --ing-bg: #1e3a8a;
       --ing-border: #f59e0b;
       --whatsapp: #16a34a;
       --mail: #374151;
@@ -91,51 +90,19 @@
       display: block;
     }
 
-    .header-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .btn-publicar {
       background: var(--primary);
       color: #fff;
       border: none;
-      padding: 9px 14px;
+      padding: 10px 16px;
       border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
     .btn-publicar:hover { background: var(--primary-dark); }
     .btn-publicar:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-supervision {
-      background: #f59e0b;
-      color: #111827;
-      border: none;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-
-    .btn-supervision:hover { background: #d97706; color: #fff; }
-
-    .btn-solicitar-verif {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      border: 1px solid var(--ing-border);
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .btn-solicitar-verif:hover { background: rgba(255,255,255,0.18); }
 
     .hero-home {
       background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
@@ -156,9 +123,9 @@
       flex-wrap: wrap;
     }
 
-    .hero-texto { max-width: 650px; }
+    .hero-texto { max-width: 680px; }
     .hero-texto h2 { font-size: 1.25rem; color: var(--navy); margin-bottom: 6px; }
-    .hero-texto p { font-size: 0.9rem; color: #374151; line-height: 1.45; }
+    .hero-texto p { font-size: 0.92rem; color: #374151; line-height: 1.48; }
 
     .btn-toggle-guia {
       background: #fff;
@@ -173,7 +140,7 @@
 
     .pasos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 10px;
       margin-top: 14px;
     }
@@ -187,18 +154,19 @@
 
     .paso-box strong {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--navy);
       margin-bottom: 3px;
     }
 
     .paso-box span {
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       color: #4b5563;
-      line-height: 1.35;
+      line-height: 1.38;
       display: block;
     }
 
+    /* Vitrina de 4 espacios: Material / Precio de la Semana */
     .seccion-promos {
       max-width: 960px;
       width: 100%;
@@ -304,7 +272,7 @@
     }
 
     .promo-foto-fallback {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -750,22 +718,6 @@
       margin-bottom: 12px;
     }
 
-    .plan-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      background: #f9fafb;
-    }
-
-    .plan-card.premium {
-      border: 1.5px solid var(--navy);
-      background: #eff6ff;
-    }
-
-    .plan-card h4 { font-size: 0.94rem; margin-bottom: 4px; color: #111827; }
-    .plan-card p { font-size: 0.82rem; color: #374151; line-height: 1.38; }
-
     .campo { margin-bottom: 12px; }
     .campo label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
     .campo input, .campo select, .campo textarea {
@@ -853,13 +805,11 @@
         <img src="logo.png" alt="Logo ChambaObra Lagos" class="brand-logo" onerror="this.style.display='none'" />
         <div>
           <h1>ChambaObra Lagos</h1>
-          <span>Respaldado por León Ingeniería y Construcción · Lagos de Moreno</span>
+          <span>Directorio local de oficios, vacantes y ferreterías · Lagos de Moreno</span>
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn-supervision" id="btnAbrirSupervision" type="button">📐 Supervisión de obra</button>
-        <button class="btn-solicitar-verif" id="btnAbrirPlanes" type="button">🛡️ Verificación (6 meses)</button>
-        <button class="btn-publicar" id="btnAbrirModal" type="button">+ Publicar gratis</button>
+        <button class="btn-publicar" id="btnAbrirModal" type="button">+ Publicar / Anunciarse gratis</button>
       </div>
     </div>
   </header>
@@ -868,40 +818,40 @@
     <div class="hero-inner">
       <div class="hero-top">
         <div class="hero-texto">
-          <h2>Contrata sin dudas y encuentra chamba o proveedores en Lagos</h2>
+          <h2>Directorio para publicarte o buscar quién haga el trabajo en Lagos</h2>
           <p>
-            Evita andar preguntando al vecino o arriesgarte con desconocidos. Aquí los trabajadores, vacantes y ferreterías de nuestra ciudad muestran su oficio y reputación real para que quienes trabajan bien sobresalgan.
+            Aquí las personas, vacantes y ferreterías se <strong>publican o anuncian</strong> para que quien necesite hacer un trabajo o surtir material los encuentre y los contacte directo. Si buscas quién te haga una chamba o necesitas empleo, entra a buscar aquí mismo.
           </p>
         </div>
-        <button type="button" class="btn-toggle-guia" id="btnToggleGuia">Ocultar guía rápida</button>
+        <button type="button" class="btn-toggle-guia" id="btnToggleGuia">Ocultar cómo funciona</button>
       </div>
 
       <div class="pasos-grid" id="pasosGuia">
         <div class="paso-box">
-          <strong>1. Encuentra oficio, vacante o material</strong>
-          <span>Filtra albañiles, electricistas, plomeros, ofertas de empleo o ferreterías de Lagos y contacta directo.</span>
+          <strong>1. Publica tu oficio, vacante o negocio</strong>
+          <span>¿Eres albañil, electricista, plomero, buscas chamba o tienes ferretería? Anúnciate gratis en el directorio.</span>
         </div>
         <div class="paso-box">
-          <strong>2. Verificación válida por 6 meses</strong>
-          <span>Revisamos periódicamente trabajos y negocios para comprobar que sigan cumpliendo bien en campo.</span>
+          <strong>2. Busca y contacta directo</strong>
+          <span>Si necesitas quién haga un trabajo, busca por oficio, material o colonia y habla directo por WhatsApp con el anunciado.</span>
         </div>
         <div class="paso-box">
-          <strong>3. Reglas claras y sin saturación</strong>
-          <span>Máx. 2 publicaciones por persona, textos breves y vacantes con vigencia automática de 7, 15 o 30 días.</span>
+          <strong>3. Directorio abierto para Lagos</strong>
+          <span>Es un tablón local para conectar personas y negocios en Lagos de Moreno; máx. 2 publicaciones por persona.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Vitrina de 4 espacios: Material / Precio de la Semana con foto o logo -->
+  <!-- Vitrina de 4 espacios: Material / Precio de la Semana (arranque gratuito / alianza) -->
   <section class="seccion-promos">
     <div class="promos-box">
       <div class="promos-header">
         <div class="promos-titulo-grupo">
           <h3>🔥 Material o precio especial de la semana en Lagos</h3>
-          <span class="badge-semana-vivo">4 lugares · Lista de espera</span>
+          <span class="badge-semana-vivo">4 lugares · Inicio gratis</span>
         </div>
-        <button type="button" class="link-anunciar-promo" id="btnInfoPromoFerre">¿Quieres lugar o entrar a espera?</button>
+        <button type="button" class="link-anunciar-promo" id="btnInfoPromoFerre">¿Quieres anunciar tu ferretería aquí?</button>
       </div>
       <div class="promos-grid" id="promosGrid"></div>
     </div>
@@ -931,7 +881,7 @@
       <button class="filtro-btn" data-categoria="personal">Maestros y Chalanes</button>
       <button class="filtro-btn" data-categoria="vacante">Vacantes Vigentes</button>
       <button class="filtro-btn" data-categoria="proveedor">Ferreterías y Proveedores</button>
-      <button class="filtro-btn ing-filtro" id="btnSoloIng" type="button">🛡️ Sello León Ingeniería</button>
+      <button class="filtro-btn ing-filtro" id="btnSoloIng" type="button">🛡️ Respaldo León Ingeniería</button>
       <button class="filtro-btn verificado-filtro" id="btnSoloVerificados" type="button">✓ Verificados</button>
     </div>
 
@@ -941,29 +891,29 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <h4>Para quienes buscan trabajo y quienes buscan trabajadores</h4>
+        <h4>¿Qué es ChambaObra Lagos?</h4>
         <p>
-          Espacio directo para que maestros, oficiales, chalanes y técnicos de Lagos encuentren chamba, y para que obras, negocios y familias encuentren trabajadores confiables o proveedores locales sin dar vueltas.
+          Es un directorio local donde maestros, oficiales, chalanes, vacantes y ferreterías de Lagos se anuncian para que quienes buscan quién realice un trabajo o surta materiales puedan encontrarlos directamente.
         </p>
       </div>
       <div>
-        <h4>Hecho en Lagos de Moreno, por León Ingeniería y Construcción</h4>
+        <h4>Impulsado en Lagos de Moreno por León Ingeniería y Construcción</h4>
         <p>
-          Iniciativa 100% laguense con criterio técnico de ingeniería civil. Cada verificación dura <strong>6 meses</strong> para constatar cumplimiento continuo y dar mayor visibilidad a quienes hacen bien su jale.
+          Iniciativa local para dar visibilidad al trabajo de nuestra gente y facilitar encontrar a quien necesitas para tu obra, casa o negocio en Lagos de Moreno.
         </p>
       </div>
     </div>
     <div class="footer-cierre">
-      ChambaObra Lagos · Impulsando el trabajo honesto y la construcción bien hecha en Lagos de Moreno, Jalisco.
+      ChambaObra Lagos · Directorio local de trabajo, oficios y materiales en Lagos de Moreno, Jalisco.
     </div>
   </footer>
 
   <!-- Modal 1: Nueva publicación -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
-      <h3>Publicar en ChambaObra Lagos</h3>
+      <h3>Publicarte o anunciarte en ChambaObra Lagos</h3>
       <div class="aviso-moderacion">
-        Límite de <strong>2 publicaciones</strong> por persona y descripciones cortas (máx. 220 caracteres). Si eres proveedor o ferretería, indica qué materiales o servicios manejas.
+        Este espacio es para que <strong>tú o tu negocio se anuncien</strong> en el directorio de Lagos. Límite de <strong>2 publicaciones</strong> por persona y descripciones cortas (máx. 220 caracteres).
       </div>
       <form id="formPublicacion">
         <div class="campo">
@@ -1003,7 +953,7 @@
         </div>
         <div class="campo">
           <label for="descripcion">Detalles (especialidad, vacante o condiciones de entrega)</label>
-          <textarea id="descripcion" rows="3" maxlength="220" placeholder="Describe experiencia, horario o cobertura de forma clara." required></textarea>
+          <textarea id="descripcion" rows="3" maxlength="220" placeholder="Describe qué haces, qué vacante tienes o qué manejas de forma clara." required></textarea>
           <div class="contador-chars">
             <span>Texto breve y directo</span>
             <span id="contadorChars">0 / 220 caracteres</span>
@@ -1017,50 +967,14 @@
     </div>
   </div>
 
-  <!-- Modal 2: Planes y Vigencia de 6 Meses -->
-  <div class="modal-backdrop" id="modalPlanesBackdrop">
-    <div class="modal">
-      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-        <img src="logo.png" alt="Logo" style="width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--navy);" onerror="this.style.display='none'" />
-        <div>
-          <h3 style="margin-bottom: 2px;">Verificación y publicidad local</h3>
-          <p class="meta">Respaldado por <strong>León Ingeniería y Construcción</strong></p>
-        </div>
-      </div>
-
-      <p style="font-size: 0.84rem; color: #374151; line-height: 1.4; margin-bottom: 12px;">
-        La verificación dura <strong>6 meses</strong> para corroborar periódicamente que sigan trabajando bien. Para <strong>ferreterías y proveedores</strong>, el paquete aliado incluye verificación y espacio en <strong>Material de la semana</strong> (con foto/logo y enlace directo; máx. <strong>4 lugares</strong>, con lista de espera).
-      </p>
-
-      <div class="plan-card">
-        <h4>✓ Verificación Digital ($200 MXN · Vigencia 6 meses)</h4>
-        <p>Revisión remota por WhatsApp de fotos de trabajos concluidos o catálogo/fachada de proveedor y referencia local. Otorga insignia <strong>✓ Verificado</strong>.</p>
-      </div>
-
-      <div class="plan-card premium">
-        <h4>🛡️ Supervisión Presencial por Ing. Civil ($650 MXN · Vigencia 6 meses)</h4>
-        <p>Visita técnica diurna de <strong>León Ingeniería y Construcción</strong> en obra, taller o negocio. Otorga sello oficial y prioridad alta. Para proveedores, se coordina por acuerdo directo con verificación incluida y espacio semanal sujeto a disponibilidad (4 lugares).</p>
-      </div>
-
-      <div class="aviso-moderacion">
-        <strong>Protocolo de seguridad:</strong> No pedimos credenciales oficiales por chat. Las visitas requieren ubicación exacta previa, evidencia del trabajo o negocio y se realizan de 9:00 a. m. a 4:00 p. m.
-      </div>
-
-      <div class="modal-botones">
-        <button type="button" class="btn-secundario" id="btnCerrarPlanes">Cerrar</button>
-        <button type="button" class="btn-wa" id="btnPedirVerifWA">Solicitar por WhatsApp</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 3: Calificar -->
+  <!-- Modal 2: Calificar -->
   <div class="modal-backdrop" id="modalResenaBackdrop">
     <div class="modal">
       <h3 id="tituloModalResena">Calificar</h3>
       <p class="meta" id="subtituloModalResena" style="margin-bottom: 10px;"></p>
 
       <div class="aviso-moderacion">
-        Tu reseña ayuda a que los buenos maestros y proveedores de Lagos sobresalgan. Indica qué trabajo o surtido se realizó.
+        Comparte tu experiencia con este trabajador o proveedor para ayudar a más personas en Lagos.
       </div>
 
       <form id="formResena">
@@ -1098,13 +1012,13 @@
     </div>
   </div>
 
-  <!-- Modal 4: Solicitar actualización o baja -->
+  <!-- Modal 3: Solicitar actualización o baja -->
   <div class="modal-backdrop" id="modalActualizarBackdrop">
     <div class="modal">
       <h3>Actualizar o dar de baja publicación</h3>
       <p class="meta" id="subtituloActualizar" style="margin-bottom: 10px;"></p>
       <div class="aviso-moderacion">
-        Las actualizaciones pasan por revisión de <strong>ChambaObra Lagos</strong> para evitar abusos. Envía qué deseas cambiar o dar de baja.
+        Envía qué deseas actualizar o dar de baja de tu publicación en <strong>ChambaObra Lagos</strong>.
       </div>
       <form id="formSolicitarCambio">
         <div class="campo">
@@ -1121,44 +1035,6 @@
         <div class="modal-botones">
           <button type="button" class="btn-secundario" id="btnCerrarActualizar">Cancelar</button>
           <button type="submit" class="btn-wa">Enviar por WhatsApp</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal 5: Solicitar Supervisión de Obra -->
-  <div class="modal-backdrop" id="modalSupervisionBackdrop">
-    <div class="modal">
-      <h3>Solicitar supervisión de obra</h3>
-      <p class="meta" style="margin-bottom: 10px;"><strong>León Ingeniería y Construcción</strong> · Visitas puntuales <strong>desde $500 MXN</strong> en Lagos</p>
-      <div class="aviso-moderacion">
-        Revisamos avances, plomo, nivel, armados y uso de materiales ($500 a $850 MXN según visita/alcance). Si tu proyecto requiere <strong>cálculo estructural</strong> o <strong>geotecnia</strong>, te canalizamos con especialistas de confianza.
-      </div>
-      <form id="formSupervision">
-        <div class="campo">
-          <label for="nombreClienteSup">Tu nombre</label>
-          <input type="text" id="nombreClienteSup" maxlength="50" placeholder="Ej. Roberto Ramírez" required />
-        </div>
-        <div class="campo">
-          <label for="coloniaSup">Colonia o zona de la obra</label>
-          <input type="text" id="coloniaSup" maxlength="50" placeholder="Ej. Col. San Felipe / Jardines / Libramiento" required />
-        </div>
-        <div class="campo">
-          <label for="etapaSup">¿Qué necesitas revisar o cotizar?</label>
-          <select id="etapaSup">
-            <option value="Visita puntual de revisión en obra (desde $500 MXN)">Visita puntual de revisión en obra (desde $500 MXN)</option>
-            <option value="Revisión de avance, materiales o estimación">Revisión de avance, materiales o estimación</option>
-            <option value="Seguimiento periódico de obra">Seguimiento periódico de obra</option>
-            <option value="Canalización a especialista: Cálculo estructural o Geotecnia">Canalización a especialista: Cálculo estructural o Geotecnia</option>
-          </select>
-        </div>
-        <div class="campo">
-          <label for="notasSup">Detalles adicionales</label>
-          <textarea id="notasSup" rows="2" maxlength="180" placeholder="Ej. Revisar muros antes de colar o consultar cálculo/suelo."></textarea>
-        </div>
-        <div class="modal-botones">
-          <button type="button" class="btn-secundario" id="btnCerrarSupervision">Cancelar</button>
-          <button type="submit" class="btn-wa">Pedir visita por WhatsApp</button>
         </div>
       </form>
     </div>
@@ -1185,30 +1061,30 @@
 
     const promosIniciales = [
       {
-        negocio: "Lugar 1 disponible · Ferretería",
-        material: "Cemento, varilla o material de la semana",
-        precio: "Precio especial semanal",
+        negocio: "Lugar 1 · Ferretería",
+        material: "Anuncia aquí tu material o precio de la semana",
+        precio: "Espacio de inicio",
         imagen: "",
         telefono: TELEFONO_ADMIN_WA
       },
       {
-        negocio: "Lugar 2 disponible · Materiales",
-        material: "Block, ladrillo, arena o grava en Lagos",
-        precio: "Oferta por millar / viaje",
+        negocio: "Lugar 2 · Materiales",
+        material: "Block, ladrillo, arena o grava con entrega local",
+        precio: "Espacio de inicio",
         imagen: "",
         telefono: TELEFONO_ADMIN_WA
       },
       {
-        negocio: "Lugar 3 disponible · Proveedor",
+        negocio: "Lugar 3 · Proveedor",
         material: "Pintura, impermeabilizante o herramienta",
-        precio: "Promoción de temporada",
+        precio: "Espacio de inicio",
         imagen: "",
         telefono: TELEFONO_ADMIN_WA
       },
       {
-        negocio: "Lugar 4 disponible · Renta / Insumos",
+        negocio: "Lugar 4 · Renta / Insumos",
         material: "Andamios, cimbra, equipo o refacciones",
-        precio: "Cotización directa",
+        precio: "Espacio de inicio",
         imagen: "",
         telefono: TELEFONO_ADMIN_WA
       }
@@ -1257,14 +1133,14 @@
               <div class="promo-foto-wrap">
                 ${bloqueFoto}
               </div>
-              <span class="promo-tag">Material de la semana · Verificado</span>
+              <span class="promo-tag">Material de la semana</span>
               <strong>${p.negocio}</strong>
               <p class="promo-detalle">${p.material}</p>
             </div>
             <div>
               <div class="promo-precio-pill">${p.precio || "Consulta precio"}</div>
               <a class="btn-promo-wa" style="width: 100%;" href="https://wa.me/${p.telefono || TELEFONO_ADMIN_WA}?text=${msg}" target="_blank" rel="noopener">
-                WhatsApp directo
+                Contactar por WhatsApp
               </a>
             </div>
           </div>
@@ -1277,7 +1153,7 @@
     btnToggleGuia.addEventListener("click", () => {
       const oculto = pasosGuia.style.display === "none";
       pasosGuia.style.display = oculto ? "grid" : "none";
-      btnToggleGuia.textContent = oculto ? "Ocultar guía rápida" : "Ver cómo funciona";
+      btnToggleGuia.textContent = oculto ? "Ocultar cómo funciona" : "Ver cómo funciona";
     });
 
     const selectTipo = document.getElementById("tipo");
@@ -1338,14 +1214,14 @@
     function renderizarInsignia(nivel) {
       if (nivel === "ingenieria") {
         return `
-          <div class="sello-ing">🛡️ Verificado por León Ingeniería y Construcción</div>
-          <div class="vigencia-sello">Vigencia de verificación: 6 meses · Destacado</div>
+          <div class="sello-ing">🛡️ Respaldo León Ingeniería y Construcción</div>
+          <div class="vigencia-sello">Perfil destacado en Lagos</div>
         `;
       }
       if (nivel === "digital") {
-        return `<span class="verificado">✓ Verificado (6 meses)</span>`;
+        return `<span class="verificado">✓ Verificado</span>`;
       }
-      return `<span class="no-verificado">Por verificar</span>`;
+      return `<span class="no-verificado">Anuncio abierto</span>`;
     }
 
     function renderFeed() {
@@ -1379,7 +1255,7 @@
         const promedio = calcularPromedio(item.listaResenas);
         const totalResenas = item.listaResenas.length;
         const ultima = totalResenas > 0 ? item.listaResenas[item.listaResenas.length - 1] : null;
-        const mensajeWA = encodeURIComponent(`Hola ${item.nombre}, vi tu publicación en ChambaObra Lagos.`);
+        const mensajeWA = encodeURIComponent(`Hola ${item.nombre}, vi tu anuncio en ChambaObra Lagos.`);
         const esPremium = item.nivelVerificacion === "ingenieria";
         const textoTiempo = tiempoRelativo(item.creadoEn);
 
@@ -1432,7 +1308,7 @@
               </div>
               <div class="fila-editar-perfil">
                 <button type="button" class="link-solicitar-cambio" data-editar-id="${item.id}">
-                  ¿Es tu publicación? Actualizar o dar de baja
+                  ¿Es tu anuncio? Actualizar o dar de baja
                 </button>
               </div>
             </div>
@@ -1525,7 +1401,7 @@
         const item = publicaciones.find(p => String(p.id) === String(btnEditar.dataset.editarId));
         if (!item) return;
         publicacionActualizar = item;
-        document.getElementById("subtituloActualizar").textContent = `Publicación: ${item.nombre} (${item.zona})`;
+        document.getElementById("subtituloActualizar").textContent = `Anuncio: ${item.nombre} (${item.zona})`;
         document.getElementById("modalActualizarBackdrop").classList.add("abierto");
       }
     });
@@ -1549,27 +1425,8 @@
       document.getElementById("modalActualizarBackdrop").classList.remove("abierto");
     });
 
-    document.getElementById("formSupervision").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const cliente = document.getElementById("nombreClienteSup").value.trim();
-      const colonia = document.getElementById("coloniaSup").value.trim();
-      const etapa = document.getElementById("etapaSup").value;
-      const notas = document.getElementById("notasSup").value.trim();
-
-      const mensaje =
-        `SOLICITUD DE SUPERVISIÓN - LEÓN INGENIERÍA\n` +
-        `Cliente: ${cliente}\n` +
-        `Zona/Colonia en Lagos: ${colonia}\n` +
-        `Modalidad: ${etapa}\n` +
-        `Nota: ${notas || "Sin notas adicionales"}`;
-
-      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener");
-      e.target.reset();
-      document.getElementById("modalSupervisionBackdrop").classList.remove("abierto");
-    });
-
     document.getElementById("btnInfoPromoFerre").addEventListener("click", () => {
-      const msg = "Hola León Ingeniería y Construcción, me interesa el espacio de Material de la semana (con verificación incluida) para mi ferretería/negocio o anotarme en lista de espera si los 4 lugares están ocupados.";
+      const msg = "Hola, me interesa anunciar el material o precio de la semana de mi ferretería/negocio en ChambaObra Lagos.";
       window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
@@ -1628,27 +1485,16 @@
 
     const modales = {
       pub: document.getElementById("modalBackdrop"),
-      planes: document.getElementById("modalPlanesBackdrop"),
       resena: document.getElementById("modalResenaBackdrop"),
-      actualizar: document.getElementById("modalActualizarBackdrop"),
-      supervision: document.getElementById("modalSupervisionBackdrop")
+      actualizar: document.getElementById("modalActualizarBackdrop")
     };
 
     document.getElementById("btnAbrirModal").addEventListener("click", () => modales.pub.classList.add("abierto"));
     document.getElementById("btnCerrarModal").addEventListener("click", () => modales.pub.classList.remove("abierto"));
-    document.getElementById("btnAbrirPlanes").addEventListener("click", () => modales.planes.classList.add("abierto"));
-    document.getElementById("btnCerrarPlanes").addEventListener("click", () => modales.planes.classList.remove("abierto"));
-    document.getElementById("btnAbrirSupervision").addEventListener("click", () => modales.supervision.classList.add("abierto"));
-    document.getElementById("btnCerrarSupervision").addEventListener("click", () => modales.supervision.classList.remove("abierto"));
     document.getElementById("btnCerrarActualizar").addEventListener("click", () => modales.actualizar.classList.remove("abierto"));
     document.getElementById("btnCerrarResena").addEventListener("click", () => {
       publicacionSeleccionadaId = null;
       modales.resena.classList.remove("abierto");
-    });
-
-    document.getElementById("btnPedirVerifWA").addEventListener("click", () => {
-      const msg = "Hola León Ingeniería y Construcción, quiero solicitar verificación (vigencia de 6 meses) en ChambaObra Lagos.";
-      window.open(`https://wa.me/${TELEFONO_ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
 
     Object.values(modales).forEach(backdrop => {
