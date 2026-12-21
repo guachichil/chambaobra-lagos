@@ -1139,7 +1139,7 @@
         const msg = encodeURIComponent(`Hola ${p.negocio}, vi su material/promoción de la semana en ChambaObra Lagos (${p.material}).`);
         const tieneImagen = p.imagen && String(p.imagen).trim() !== "";
         const bloqueFoto = tieneImagen
-          ? `<img src="${p.imagen}" alt="Foto o logo de ${p.negocio}" class="promo-foto" onerror="this.parentElement.innerHTML='<div class=\\'promo-foto-fallback\\'>🧱 <span>Ferretería / Logo</span></div>'" />`
+          ? `<img src="${/^https:\/\//.test(p.imagen||"") ? escaparHTML(p.imagen) : ""}" alt="Foto o logo de ${p.negocio}" class="promo-foto" onerror="this.parentElement.innerHTML='<div class=\\'promo-foto-fallback\\'>🧱 <span>Ferretería / Logo</span></div>'" />`
           : `<div class="promo-foto-fallback">🧱 <span>Lugar ${idx + 1} · Foto/Logo</span></div>`;
 
         return `
@@ -1149,12 +1149,12 @@
                 ${bloqueFoto}
               </div>
               <span class="promo-tag">Material de la semana</span>
-              <strong>${p.negocio}</strong>
-              <p class="promo-detalle">${p.material}</p>
+              <strong>${escaparHTML(p.negocio)}</strong>
+              <p class="promo-detalle">${escaparHTML(p.material)}</p>
             </div>
             <div>
-              <div class="promo-precio-pill">${p.precio || "Consulta precio"}</div>
-              <a class="btn-promo-wa" style="width: 100%;" href="https://wa.me/${p.telefono || TELEFONO_ADMIN_WA}?text=${msg}" target="_blank" rel="noopener">
+              <div class="promo-precio-pill">${escaparHTML(p.precio || "Consulta precio")}</div>
+              <a class="btn-promo-wa" style="width: 100%;" href="https://wa.me/${soloDigitos(p.telefono || TELEFONO_ADMIN_WA)}?text=${msg}" target="_blank" rel="noopener">
                 Contactar por WhatsApp
               </a>
             </div>
@@ -1226,6 +1226,12 @@
       return "★".repeat(llenas) + "☆".repeat(5 - llenas) + ` (${valor.toFixed(1)})`;
     }
 
+
+    function escaparHTML(v) {
+      return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+    function soloDigitos(v) { return String(v ?? "").replace(/\D/g, ""); }
+
     function renderizarInsignia(nivel) {
       return `<span class="no-verificado">Anuncio abierto</span>`;
     }
@@ -1285,7 +1291,7 @@
               </div>
 
               <div class="titulo-fila">
-                <h3>${item.nombre}</h3>
+                <h3>${escaparHTML(item.nombre)}</h3>
                 ${item.nivelVerificacion !== "ingenieria" ? renderizarInsignia(item.nivelVerificacion) : ""}
               </div>
               ${item.nivelVerificacion === "ingenieria" ? renderizarInsignia("ingenieria") : ""}
@@ -1295,26 +1301,26 @@
                 : `<div class="estrellas">${renderizarEstrellas(promedio)} · <span class="meta">${totalResenas} ${totalResenas === 1 ? "reseña" : "reseñas"}</span></div>`
               }
 
-              <p class="descripcion">${item.descripcion}</p>
+              <p class="descripcion">${escaparHTML(item.descripcion)}</p>
 
               ${esProveedor && item.ofertaProveedor ? `
                 <div class="caja-oferta-prov">
-                  <strong>Ofrece:</strong> ${item.ofertaProveedor}
+                  <strong>Ofrece:</strong> ${escaparHTML(item.ofertaProveedor)}
                 </div>
               ` : ""}
 
               ${!esVacante && ultima ? `
                 <div class="ultima-resena">
-                  "${ultima.comentario}" — <strong>${ultima.autor}</strong>
-                  <div class="meta">Trabajo/surtido: ${ultima.trabajo}</div>
+                  "${escaparHTML(ultima.comentario)}" — <strong>${escaparHTML(ultima.autor)}</strong>
+                  <div class="meta">Trabajo/surtido: ${escaparHTML(ultima.trabajo)}</div>
                 </div>
               ` : ""}
             </div>
 
             <div>
-              <p class="meta">📍 ${item.zona}</p>
+              <p class="meta">📍 ${escaparHTML(item.zona)}</p>
               <div class="acciones">
-                <a class="btn-wa" href="https://wa.me/${item.telefono}?text=${mensajeWA}" target="_blank" rel="noopener">
+                <a class="btn-wa" href="https://wa.me/${soloDigitos(item.telefono)}?text=${mensajeWA}" target="_blank" rel="noopener">
                   WhatsApp
                 </a>
                 ${!esVacante ? `
@@ -1367,11 +1373,11 @@
         ${invertidas.map(r => `
           <div class="item-resena">
             <div class="item-resena-header">
-              <span>${r.autor}</span>
+              <span>${escaparHTML(r.autor)}</span>
               <span style="color: var(--star);">${"★".repeat(r.estrellas)}${"☆".repeat(5 - r.estrellas)}</span>
             </div>
-            <p>${r.comentario}</p>
-            <div class="meta" style="margin-top: 4px;">Trabajo/surtido: ${r.trabajo}</div>
+            <p>${escaparHTML(r.comentario)}</p>
+            <div class="meta" style="margin-top: 4px;">Trabajo/surtido: ${escaparHTML(r.trabajo)}</div>
           </div>
         `).join("")}
       `;
