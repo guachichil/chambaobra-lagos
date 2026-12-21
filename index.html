@@ -886,8 +886,6 @@
       <button class="filtro-btn" data-categoria="personal">Maestros y Chalanes</button>
       <button class="filtro-btn" data-categoria="vacante">Vacantes Vigentes</button>
       <button class="filtro-btn" data-categoria="proveedor">Ferreterías y Proveedores</button>
-      <button class="filtro-btn ing-filtro" id="btnSoloIng" type="button">🛡️ Respaldo León Ingeniería</button>
-      <button class="filtro-btn verificado-filtro" id="btnSoloVerificados" type="button">✓ Verificados</button>
     </div>
 
     <section class="feed" id="feed"></section>
@@ -1132,8 +1130,6 @@
     const promosGridEl = document.getElementById("promosGrid");
     const buscadorEl = document.getElementById("buscador");
     const filtrosEl = document.getElementById("filtros");
-    const btnSoloVerificados = document.getElementById("btnSoloVerificados");
-    const btnSoloIng = document.getElementById("btnSoloIng");
     const puntoEstado = document.getElementById("puntoEstado");
     const textoEstado = document.getElementById("textoEstado");
 
@@ -1231,15 +1227,6 @@
     }
 
     function renderizarInsignia(nivel) {
-      if (nivel === "ingenieria") {
-        return `
-          <div class="sello-ing">🛡️ Respaldo León Ingeniería y Construcción</div>
-          <div class="vigencia-sello">Perfil destacado en Lagos</div>
-        `;
-      }
-      if (nivel === "digital") {
-        return `<span class="verificado">✓ Verificado</span>`;
-      }
       return `<span class="no-verificado">Anuncio abierto</span>`;
     }
 
@@ -1400,19 +1387,7 @@
       }
     });
 
-    btnSoloIng.addEventListener("click", () => {
-      filtroVerif = filtroVerif === "ingenieria" ? "todos" : "ingenieria";
-      btnSoloIng.classList.toggle("activa", filtroVerif === "ingenieria");
-      btnSoloVerificados.classList.remove("activa");
-      renderFeed();
-    });
 
-    btnSoloVerificados.addEventListener("click", () => {
-      filtroVerif = filtroVerif === "verificados" ? "todos" : "verificados";
-      btnSoloVerificados.classList.toggle("activa", filtroVerif === "verificados");
-      btnSoloIng.classList.remove("activa");
-      renderFeed();
-    });
 
     buscadorEl.addEventListener("input", (e) => {
       textoBusqueda = e.target.value;
