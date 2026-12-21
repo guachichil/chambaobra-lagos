@@ -7,7 +7,11 @@
   <meta name="description" content="Directorio local en Lagos de Moreno donde trabajadores, vacantes y ferreterías se anuncian para que quienes buscan quién haga un trabajo o surta material los encuentren directo." />
   <meta property="og:title" content="ChambaObra Lagos · Directorio Local" />
   <meta property="og:description" content="Publica tu oficio, vacante o ferretería, o entra a buscar quién haga el trabajo en Lagos de Moreno." />
-  <meta property="og:image" content="logo.png" />
+  <meta property="og:image" content="https://guachichil.github.io/chambaobra-lagos/logo.png" />
+  <meta property="og:url" content="https://guachichil.github.io/chambaobra-lagos/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="canonical" href="https://guachichil.github.io/chambaobra-lagos/" />
   <link rel="icon" type="image/png" href="logo.png" />
 
   <style>
@@ -810,6 +814,7 @@
       </div>
       <div class="header-actions">
         <button class="btn-publicar" id="btnAbrirModal" type="button">+ Publicar / Anunciarse gratis</button>
+        <a class="btn-publicar" style="text-decoration:none; display:inline-block; margin-top:8px; background:#25d366;" target="_blank" rel="noopener" href="https://wa.me/?text=Conoce%20ChambaObra%20Lagos%2C%20el%20directorio%20de%20oficios%2C%20vacantes%20y%20ferreter%C3%ADas%20de%20Lagos%20de%20Moreno%3A%20https%3A%2F%2Fguachichil.github.io%2Fchambaobra-lagos%2F">Compartir por WhatsApp</a>
       </div>
     </div>
   </header>
@@ -863,7 +868,7 @@
         <span class="punto-estado" id="puntoEstado"></span>
         <span id="textoEstado">Conectando con ChambaObra Lagos...</span>
       </div>
-      <div class="contadores-rapidos" id="contadoresRapidos">
+      <div class="contadores-rapidos" id="contadoresRapidos" style="display:none">
         <span>👷 Perfiles: <b id="countPersonal">0</b></span>
         <span>📋 Vacantes activas: <b id="countVacantes">0</b></span>
         <span>🧱 Proveedores: <b id="countProveedores">0</b></span>
@@ -1244,6 +1249,17 @@
       });
 
       if (filtrados.length === 0) {
+        if (publicaciones.length === 0 && categoriaActiva === "todos" && !textoBusqueda) {
+          const ejemplos = [
+            ["👷 Maestro Albañil", "Ejemplo: así se verá tu perfil. Obra negra, enjarres, pisos y remodelaciones en Lagos de Moreno."],
+            ["⚡ Electricista", "Ejemplo: instalaciones, tableros, contactos y mantenimiento eléctrico residencial y comercial."],
+            ["🔧 Plomero", "Ejemplo: fugas, tinacos, bombas, calentadores e instalaciones hidráulicas y sanitarias."],
+            ["🧱 Ferretería / Proveedor", "Ejemplo: block, cemento, varilla y material de construcción con entrega en Lagos."]
+          ];
+          feedEl.innerHTML = `<p style="grid-column: 1 / -1; color: #374151; padding: 12px 0;"><strong>El directorio está arrancando.</strong> Estos son ejemplos de cómo se verá tu anuncio. Publica el tuyo gratis arriba y sé de los primeros en aparecer.</p>` +
+            ejemplos.map(e => `<article class="tarjeta"><div><div class="tarjeta-top-meta"><span class="badge-tipo">EJEMPLO</span></div><div class="titulo-fila"><h3>${e[0]}</h3></div><p class="descripcion">${e[1]}</p></div><div><p class="meta">📍 Lagos de Moreno, Jalisco</p></div></article>`).join("");
+          return;
+        }
         feedEl.innerHTML = `<p style="grid-column: 1 / -1; color: #6b7280; padding: 12px 0;">Aún no hay publicaciones que coincidan con este filtro. ¡Sé el primero en publicar arriba!</p>`;
         return;
       }
@@ -1615,9 +1631,13 @@
             return true;
           });
 
-          document.getElementById("countPersonal").textContent = publicaciones.filter(p => p.tipo === "personal").length;
-          document.getElementById("countVacantes").textContent = publicaciones.filter(p => p.tipo === "vacante").length;
-          document.getElementById("countProveedores").textContent = publicaciones.filter(p => p.tipo === "proveedor").length;
+          const nP = publicaciones.filter(p => p.tipo === "personal").length;
+          const nV = publicaciones.filter(p => p.tipo === "vacante").length;
+          const nPr = publicaciones.filter(p => p.tipo === "proveedor").length;
+          document.getElementById("countPersonal").textContent = nP;
+          document.getElementById("countVacantes").textContent = nV;
+          document.getElementById("countProveedores").textContent = nPr;
+          document.getElementById("contadoresRapidos").style.display = (nP + nV + nPr) > 0 ? "" : "none";
 
           puntoEstado.style.background = "#16a34a";
           if (publicaciones.length > 0) {
